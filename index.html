@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pediatric Ultrasound — CMT &amp; DDH</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#f2f1ed;color:#1a1a1a;min-height:100vh}
+
+/* ── HOME ── */
+#home{padding:2rem;max-width:760px;margin:0 auto}
+.home-hd{margin-bottom:2rem}
+.home-hd h1{font-size:26px;font-weight:700;letter-spacing:-0.5px;color:#111}
+.home-hd p{font-size:14px;color:#777;margin-top:4px}
+.home-hd .inst-bar{margin-top:14px;padding:12px 14px;background:#fff;border:1px solid #e3e1da;border-radius:12px;display:flex;flex-direction:column;gap:3px}
+.home-hd .inst-name{font-size:13px;font-weight:600;color:#1a1a1a}
+.home-hd .inst-dev{font-size:12px;color:#555}
+.home-hd .copyright{font-size:11px;color:#999;margin-top:4px;line-height:1.6;border-top:1px solid #f0efe9;padding-top:8px}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
+.menu-card{background:#fff;border:1px solid #e3e1da;border-radius:14px;padding:18px 14px 14px;cursor:pointer;transition:box-shadow .15s,transform .15s;text-align:center}
+.menu-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.10);transform:translateY(-2px)}
+.menu-card .mc-icon{font-size:30px;margin-bottom:8px;display:block}
+.menu-card .mc-lbl{font-size:13px;font-weight:600;color:#111}
+.menu-card .mc-dsc{font-size:11px;color:#999;margin-top:3px;line-height:1.4}
+
+/* ── DETAIL ── */
+#detail{display:none;max-width:800px;margin:0 auto;padding:1.5rem 1.5rem 3rem}
+.pg-hdr{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.back-btn{cursor:pointer;font-size:18px;padding:5px 10px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#444;line-height:1;transition:background .1s}
+.back-btn:hover{background:#eee}
+.pg-title{font-size:20px;font-weight:700;flex:1;letter-spacing:-0.3px}
+
+/* patient bar */
+.pt-bar{display:grid;grid-template-columns:1fr 1fr 140px auto;gap:8px;margin-bottom:.9rem;align-items:end}
+.pf{display:flex;flex-direction:column;gap:3px}
+.pf label{font-size:10px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em}
+.pf input{font-size:13px;padding:6px 9px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;width:100%}
+.pf input:focus{outline:none;border-color:#aaa}
+.side-grp{display:flex;gap:4px;flex-wrap:wrap}
+.sd-btn{font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid #ddd;cursor:pointer;background:#fff;color:#666;font-weight:500;transition:all .1s}
+.sd-btn.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:.8rem}
+.stat{background:#fff;border:1px solid #e3e1da;border-radius:10px;padding:8px;text-align:center}
+.stat .n{font-size:22px;font-weight:700}
+.stat .l{font-size:10px;color:#999;margin-top:2px}
+.prog-lbl{font-size:11px;color:#888;margin-bottom:4px}
+.prog-bar{height:4px;background:#e5e3de;border-radius:2px;overflow:hidden;margin-bottom:1.25rem}
+.prog-fill{height:100%;background:#1D9E75;border-radius:2px;transition:width .3s}
+
+/* sections */
+.section{background:#fff;border:1px solid #e3e1da;border-radius:13px;margin-bottom:9px;overflow:hidden}
+.sec-hd{padding:11px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;background:#faf9f6}
+.sec-hd:hover{background:#f4f3ef}
+.badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;letter-spacing:.04em}
+.b-lat{background:#d9f5ec;color:#0a6240}
+.b-med{background:#d9eeff;color:#0b4a87}
+.b-pos{background:#fff2d9;color:#7a4200}
+.b-ant{background:#eeebff;color:#4530a8}
+.b-sup{background:#ffe9e9;color:#921f1f}
+.b-gen{background:#eae9e4;color:#444}
+.sec-ttl{font-size:13px;font-weight:600;flex:1}
+.sec-pos{font-size:10px;color:#aaa;margin-left:auto;text-align:right;max-width:210px;line-height:1.4}
+.caret{font-size:9px;color:#bbb;transition:transform .2s;margin-left:6px;flex-shrink:0}
+.caret.open{transform:rotate(90deg)}
+.sec-bd{display:none;padding:6px 14px 12px}
+.sec-bd.open{display:block}
+.cat-lbl{font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin:10px 0 5px}
+.row{display:grid;grid-template-columns:17px 1fr auto;align-items:start;gap:8px;padding:5px 0;border-bottom:1px solid #f5f4f0}
+.row:last-child{border-bottom:none}
+.cb{width:14px;height:14px;accent-color:#1D9E75;cursor:pointer;margin-top:3px;flex-shrink:0}
+.sname{font-size:13px;color:#111}
+.sabb{font-size:11px;color:#aaa;margin-left:4px}
+.stip{font-size:11px;color:#bbb;display:block;margin-top:1px;line-height:1.4}
+.fsel{font-size:12px;padding:3px 7px;border-radius:7px;border:1px solid #ddd;background:#fff;color:#666;cursor:pointer;min-width:95px}
+.fsel:disabled{opacity:.45;cursor:default}
+.mass-checkboxes label.cb-disabled{opacity:.4;cursor:not-allowed;color:#999}
+.fsel.fnormal{color:#0a6240;border-color:#9ed6bf}
+.fsel.fabnorm{color:#a02828;border-color:#f0aaaa;font-weight:600}
+.note-row{display:none;padding:2px 0 6px 25px}
+.note-inp{width:100%;font-size:12px;padding:5px 8px;border-radius:7px;border:1px solid #ddd;background:#fafaf8;resize:none;min-height:32px;height:32px;color:#111;font-family:inherit;line-height:1.5;overflow:hidden}
+.note-inp:focus{outline:none;border-color:#aaa;height:auto;min-height:32px}
+
+/* others box */
+.others-box{background:#fff;border:1px solid #e3e1da;border-radius:13px;padding:14px;margin-bottom:10px}
+.others-lbl{font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.others-ta{width:100%;min-height:72px;font-size:13px;padding:8px;border-radius:8px;border:1px solid #ddd;resize:vertical;color:#111;font-family:inherit;line-height:1.6}
+.others-ta:focus{outline:none;border-color:#aaa}
+
+/* intervention / freetext */
+.free-box{background:#fff;border:1px solid #e3e1da;border-radius:13px;padding:14px;margin-bottom:10px}
+.free-ta{width:100%;min-height:360px;font-size:13px;padding:10px;border-radius:8px;border:1px solid #ddd;resize:vertical;color:#111;font-family:inherit;line-height:1.7}
+.free-ta:focus{outline:none;border-color:#aaa}
+
+.auto-readonly{background:#f7f7f4!important;color:#333!important;font-weight:600;border-style:dashed!important}
+.auto-readonly.warn{background:#fff8e8!important;color:#7a4200!important;border-color:#e7bd70!important}
+.auto-readonly.good{background:#eefaf5!important;color:#0a6240!important;border-color:#9ed6bf!important}
+.auto-readonly.bad{background:#fff0f0!important;color:#9d2020!important;border-color:#e7a0a0!important}
+
+/* buttons */
+.btn-bar{display:flex;gap:8px;margin-top:.9rem;flex-wrap:wrap}
+.btn{font-size:13px;padding:8px 18px;border-radius:9px;cursor:pointer;border:1px solid #ddd;background:#fff;color:#333;font-weight:500;transition:all .1s}
+.btn:hover{background:#f4f3ef}
+.btn:active{transform:scale(.98)}
+.btn-back{color:#555}
+.btn-copy{border-color:#1D9E75;color:#1D9E75}
+.btn-copy:hover{background:#ecfaf5}
+.btn-save{border-color:#185FA5;color:#185FA5}
+.btn-save:hover{background:#e8f0fb}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:#111;color:#fff;font-size:13px;padding:9px 18px;border-radius:10px;opacity:0;transition:all .28s;pointer-events:none;z-index:9999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* ── SOFT TISSUE MASS WORKFLOW ── */
+.mass-note{background:#fff8e8;border:1px solid #ecd29b;border-radius:12px;padding:11px 13px;margin-bottom:10px;font-size:12px;line-height:1.55;color:#5b3b00}
+.mass-section{background:#fff;border:1px solid #e3e1da;border-radius:13px;margin-bottom:10px;overflow:hidden}
+.mass-hd{padding:12px 14px;background:#faf9f6;border-bottom:1px solid #f0efe9;display:flex;gap:9px;align-items:center;cursor:pointer}
+.mass-step{font-size:10px;font-weight:800;background:#1D9E75;color:#fff;border-radius:10px;padding:2px 8px;letter-spacing:.04em}
+.mass-title{font-size:13px;font-weight:700;flex:1;color:#111}
+.mass-sub{font-size:10px;color:#999;max-width:300px;text-align:right;line-height:1.35}
+.mass-body{padding:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.mass-body.closed{display:none}
+.mass-field{display:flex;flex-direction:column;gap:4px}
+.mass-field.full{grid-column:1 / -1}
+.mass-field label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:#888}
+.mass-field input,.mass-field select,.mass-field textarea{font-size:13px;border:1px solid #ddd;border-radius:8px;background:#fff;padding:7px 9px;color:#111;font-family:inherit;width:100%}
+.mass-field textarea{min-height:62px;resize:vertical;line-height:1.55}
+.mass-field input:focus,.mass-field select:focus,.mass-field textarea:focus{outline:none;border-color:#999}
+.mass-checkboxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;border:1px solid #eee;border-radius:9px;padding:8px;background:#fbfaf7}
+.mass-checkboxes label{display:flex;align-items:center;gap:6px;font-size:12px;color:#333;text-transform:none;letter-spacing:0;font-weight:500}
+.mass-checkboxes input{width:auto;accent-color:#1D9E75}
+.mass-small{font-size:11px;color:#999;line-height:1.45;margin-top:2px}
+.mass-alert{grid-column:1 / -1;background:#fff5f5;border:1px solid #f1b5b5;border-radius:10px;padding:9px 11px;font-size:12px;color:#8d1f1f;line-height:1.5;display:none}
+.mass-panel{background:#f8fbfa;border:1px solid #dbeee7;border-radius:12px;padding:11px;margin-top:2px;grid-column:1 / -1}
+.mass-panel h4{font-size:12px;color:#0a6240;margin-bottom:7px}
+.mass-chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.mass-chip{font-size:11px;border:1px solid #d2d0ca;background:#fff;border-radius:999px;padding:4px 8px;color:#333}
+.mass-chip.red{border-color:#efa3a3;background:#fff0f0;color:#9b1c1c;font-weight:700}
+.mass-chip.green{border-color:#9ed6bf;background:#ecfaf5;color:#0a6240;font-weight:700}
+.mass-result{grid-column:1 / -1;background:#fff;border:1px solid #e3e1da;border-radius:13px;padding:14px;margin-bottom:10px}
+.mass-result h3{font-size:14px;margin-bottom:8px;color:#111}
+.mass-result pre{white-space:pre-wrap;font-size:12px;line-height:1.55;background:#fafafa;border:1px solid #eee;border-radius:8px;padding:10px;color:#222;font-family:inherit;min-height:80px}
+.mass-run{border-color:#1D9E75;color:#fff;background:#1D9E75}.mass-run:hover{background:#168a65;color:#fff}
+.ddh-pgtab{border-color:#dbeee7;color:#555}
+.ddh-pgtab.active{border-color:#1D9E75;background:#1D9E75;color:#fff;font-weight:700}
+.lesion-tabs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.lesion-tab{font-size:12px;border:1px solid #d2d0ca;background:#fff;border-radius:999px;padding:5px 10px;cursor:pointer;color:#333}
+.lesion-tab.active{background:#1D9E75;color:#fff;border-color:#1D9E75;font-weight:700}
+.lesion-panel{display:none;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.lesion-panel.active{display:grid}
+.lesion-panel-title{grid-column:1/-1;font-size:12px;font-weight:700;color:#0a6240;background:#f0faf5;border:1px solid #dbeee7;border-radius:10px;padding:8px 10px}
+.mass-hint{grid-column:1/-1;font-size:11px;color:#666;background:#fbfaf7;border:1px solid #eee;border-radius:9px;padding:8px 10px;line-height:1.5}
+@media(max-width:650px){.lesion-panel.active{grid-template-columns:1fr}}
+
+@media(max-width:650px){.mass-body{grid-template-columns:1fr}.mass-sub{text-align:left;max-width:none}.mass-checkboxes{grid-template-columns:1fr}.pt-bar{grid-template-columns:1fr 1fr}.pf:last-child{grid-column:1/-1}}
+
+
+.probe-multi label{min-width:220px}
+</style>
+</head>
+<body>
+
+<!-- ══ HOME ══════════════════════════════════════════════════════════════════ -->
+<div id="home">
+  <div class="home-hd">
+    <h1>Pediatric Ultrasound</h1>
+    <p>CMT &amp; DDH assessment and report generator</p>
+    <div class="inst-bar">
+      <span class="inst-name">高雄秀傳紀念醫院　復健醫學科</span>
+      <span class="inst-dev">Kaohsiung Show-Chwan Memorial Hospital &nbsp;&middot;&nbsp; Department of Rehabilitation Medicine</span>
+      <span class="inst-dev">韓紹禮 醫師／博士　開發 &nbsp;&middot;&nbsp; Developed by Dr. Shao-Li Han, MD, PhD</span>
+      <span class="copyright">
+        &copy; <span id="copy-year"></span> 韓紹禮醫師／博士．高雄秀傳紀念醫院復健醫學科．版權所有。<br>
+        Copyright &copy; <span id="copy-year2"></span> Dr. Shao-Li Han, MD, PhD. Department of Rehabilitation Medicine, Hsiu Chuan Memorial Hospital, Kaohsiung, Taiwan. All rights reserved.<br>
+        本程式僅供秀傳醫院院內臨床輔助使用，不得作為診斷之唯一依據。未經授權，禁止重製、散佈或商業使用。<br>
+        For clinical reference by licensed medical professionals only. Unauthorized reproduction, distribution, or commercial use is strictly prohibited.
+      </span>
+    </div>
+  </div>
+  <div class="menu-grid" id="menu-grid"></div>
+</div>
+
+<!-- ══ DETAIL ═════════════════════════════════════════════════════════════════ -->
+<div id="detail">
+  <div class="pg-hdr">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <span class="pg-title" id="pg-title"></span>
+  </div>
+
+  <div class="pt-bar">
+    <div class="pf"><label>Patient name</label><input id="pname" placeholder="Name" autocomplete="off"></div>
+    <div class="pf"><label>Patient ID</label><input id="pid" placeholder="ID" autocomplete="off"></div>
+    <div class="pf"><label>Date</label><input id="pdate" type="date"></div>
+    <div class="pf"><label>Side</label>
+      <div class="side-grp">
+        <button class="sd-btn active" onclick="setSide('Right',this)">R</button>
+        <button class="sd-btn" onclick="setSide('Left',this)">L</button>
+        <button class="sd-btn" onclick="setSide('Bilateral',this)">B</button>
+        <button class="sd-btn" onclick="setSide('N/A',this)">—</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats-bar">
+    <div class="stat"><div class="n" id="s-total">0</div><div class="l">Examined</div></div>
+    <div class="stat"><div class="n" id="s-normal" style="color:#1D9E75">0</div><div class="l">Normal</div></div>
+    <div class="stat"><div class="n" id="s-abnorm" style="color:#b83030">0</div><div class="l">Abnormal</div></div>
+    <div class="stat"><div class="n" id="s-pct">0%</div><div class="l">Completion</div></div>
+  </div>
+  <div id="prog-wrap">
+    <div class="prog-lbl" id="prog-lbl">0 structures examined</div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="pg-content"></div>
+
+  <div class="others-box" id="others-box">
+    <div class="others-lbl">Others / additional findings</div>
+    <textarea class="others-ta" id="others-ta" placeholder="Free text — additional structures, incidental findings, clinical notes..."></textarea>
+  </div>
+
+  <div class="btn-bar">
+    <button class="btn btn-back" onclick="goHome()">&#8592; Reset &amp; back</button>
+    <button class="btn btn-copy" onclick="copyReport()">Copy to clipboard</button>
+    <button class="btn btn-save" onclick="saveTxt()">Save as TXT</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════════════
+// MENU
+// ══════════════════════════════════════════════════════════════════════════════
+const MENUS=[
+  {key:'pmt',          label:'Congenital Muscular Torticollis (CMT)', icon:'&#x1F476;', desc:'SCM assessment &amp; CMT workflow'},
+  {key:'ddh',          label:'Pediatric Hip (DDH)',        icon:'&#x1F6BC;', desc:'Graf classification &amp; stability'},
+];
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PAGE DATA
+// ══════════════════════════════════════════════════════════════════════════════
+const PAGES={
+
+shoulder:{title:'Shoulder',sections:[
+  {id:'sh-ant',label:'ANTERIOR',badge:'b-ant',title:'Anterior',pos:'Supine or seated; arm neutral / mild external rotation',cats:[
+    {name:'Tendons & structures',items:[
+      {id:'lhbt',name:'Long head biceps tendon',abbr:'LHBT',tip:'Bicipital groove — transverse then longitudinal; assess sheath fluid'},
+      {id:'thl', name:'Biceps pulley / transverse humeral ligament',abbr:'THL',tip:'Dynamic in internal rotation: assess LHBT subluxation'},
+      {id:'ssc', name:'Subscapularis tendon',abbr:'SSC',tip:'Multi-tendinous; dynamic external rotation for full-thickness assessment'},
+      {id:'ri',  name:'Rotator interval / coracohumeral ligament',abbr:'RI / CHL',tip:'Assess for adhesive capsulitis'},
+    ]},
+    {name:'Bursa',items:[
+      {id:'sub-cor',name:'Subcoracoid bursa',abbr:'Sub-cor. bursa',tip:'Deep to coracoid; enlarged in subscapularis pathology'},
+    ]},
+  ]},
+  {id:'sh-sup',label:'SUPERIOR',badge:'b-sup',title:'Superior',pos:'Seated; arm in "Crass position" (hand on ipsilateral hip)',cats:[
+    {name:'Tendon',items:[
+      {id:'ssp',    name:'Supraspinatus tendon',abbr:'SSP',tip:'Critical zone ~1 cm proximal to insertion; assess in long & short axis'},
+      {id:'ssp-ins',name:'Supraspinatus insertion (footprint)',abbr:'SSP ins.',tip:'Greater tuberosity; full-thickness vs partial-thickness tear'},
+    ]},
+    {name:'Bursa',items:[
+      {id:'sasd',name:'Subacromial-subdeltoid bursa',abbr:'SASD',tip:'Normal wall ≤2 mm; dynamic abduction for impingement'},
+    ]},
+    {name:'Joint',items:[
+      {id:'acj',name:'Acromioclavicular joint',abbr:'ACJ',tip:'Effusion, osteophyte, articular cartilage'},
+    ]},
+  ]},
+  {id:'sh-pos',label:'POSTERIOR',badge:'b-pos',title:'Posterior',pos:'Seated; arm across chest (modified Crass)',cats:[
+    {name:'Tendons',items:[
+      {id:'isp',name:'Infraspinatus tendon',abbr:'ISP',tip:'Posterior GHJ — long & short axis to infraspinatus fossa'},
+      {id:'tm', name:'Teres minor tendon',abbr:'TM',tip:'Inferior to infraspinatus; assess for paralabral cyst'},
+    ]},
+    {name:'Joint',items:[
+      {id:'pghj',name:'Posterior glenohumeral recess',abbr:'Post. recess',tip:'Normal fluid ≤1–2 mm; effusion, loose body'},
+      {id:'sgn', name:'Spinoglenoid notch',abbr:'SGN',tip:'Suprascapular nerve — paralabral cyst compression'},
+    ]},
+  ]},
+  {id:'sh-dyn',label:'DYNAMIC',badge:'b-gen',title:'Dynamic tests',pos:'Various positions per test',cats:[
+    {name:'Tests',items:[
+      {id:'imp',    name:'Subacromial impingement (dynamic)',abbr:'Impingement',tip:'SASD dynamic during 0°→90° abduction'},
+      {id:'bic-dyn',name:'Biceps instability (dynamic)',abbr:'Biceps dyn.',tip:'Internal rotation: LHBT subluxation over lesser tuberosity'},
+      {id:'ssc-dyn',name:'Subscapularis dynamic test',abbr:'SSC dyn.',tip:'Resisted internal rotation for tear detection'},
+    ]},
+  ]},
+]},
+
+elbow:{title:'Elbow',sections:[
+  {id:'el-ant',label:'ANTERIOR',badge:'b-ant',title:'Anterior',pos:'Supine; elbow extended; forearm supinated on table',cats:[
+    {name:'Tendons',items:[
+      {id:'dbt',name:'Distal biceps tendon',abbr:'DBT',tip:'"Sidewinder" / cobra position for full insertion view'},
+      {id:'bra',name:'Brachialis tendon / muscle',abbr:'Brachialis',tip:'Deep to biceps; assess for hematoma'},
+    ]},
+    {name:'Nerves & vessels',items:[
+      {id:'mn-el',name:'Median nerve',abbr:'MN',tip:'Medial to brachial artery in antecubital fossa'},
+      {id:'rn-el',name:'Radial nerve (superficial branch)',abbr:'RN',tip:'Lateral; radial tunnel / arcade of Frohse'},
+      {id:'ba-el',name:'Brachial artery',abbr:'BA'},
+    ]},
+    {name:'Joint',items:[
+      {id:'ant-rec',name:'Anterior joint recess',abbr:'Ant. recess',tip:'Normal ≤2 mm; effusion, loose body, osteochondral lesion'},
+      {id:'rcj',   name:'Radiocapitellar joint',abbr:'RCJ',tip:'Osteochondral lesion, effusion'},
+    ]},
+  ]},
+  {id:'el-med',label:'MEDIAL',badge:'b-med',title:'Medial',pos:'Elbow 90° flexed; forearm supinated',cats:[
+    {name:'Tendon',items:[
+      {id:'cft',name:'Common flexor tendon',abbr:'CFT',tip:'Origin at medial epicondyle; medial epicondylitis'},
+    ]},
+    {name:'Ligaments',items:[
+      {id:'ucl-ant',name:'UCL — anterior band',abbr:'UCL ant.',tip:'Primary valgus stabilizer; valgus stress test (dynamic)'},
+      {id:'ucl-pos',name:'UCL — posterior band',abbr:'UCL post.'},
+    ]},
+    {name:'Nerve',items:[
+      {id:'un-cub',name:'Ulnar nerve (cubital tunnel)',abbr:'UN',tip:'CSA at cubital tunnel; dynamic subluxation in flexion'},
+    ]},
+  ]},
+  {id:'el-lat',label:'LATERAL',badge:'b-lat',title:'Lateral',pos:'Elbow 90° flexed; forearm pronated',cats:[
+    {name:'Tendon',items:[
+      {id:'cet',name:'Common extensor tendon',abbr:'CET',tip:'Origin at lateral epicondyle; lateral epicondylitis'},
+    ]},
+    {name:'Ligaments',items:[
+      {id:'rcl-el',name:'Radial collateral ligament',abbr:'RCL',tip:'Deep to CET; blends with annular ligament'},
+      {id:'lucl',  name:'Lateral ulnar collateral ligament',abbr:'LUCL',tip:'Posterolateral rotatory instability'},
+      {id:'anl',   name:'Annular ligament',abbr:'Annular',tip:'Wraps radial head'},
+    ]},
+    {name:'Joint',items:[
+      {id:'lat-rec',name:'Lateral joint recess',abbr:'Lat. recess',tip:'Effusion, synovitis, loose body'},
+    ]},
+  ]},
+  {id:'el-pos',label:'POSTERIOR',badge:'b-pos',title:'Posterior',pos:'Elbow 90° flexed; forearm hanging / prone',cats:[
+    {name:'Tendon',items:[
+      {id:'tric',name:'Triceps tendon',abbr:'Triceps',tip:'Insertion at olecranon; long & short axis'},
+    ]},
+    {name:'Bursa & joint',items:[
+      {id:'olb',    name:'Olecranon bursa',abbr:'Olecranon bursa',tip:'Subcutaneous; normally flat'},
+      {id:'pos-rec',name:'Posterior joint recess',abbr:'Post. recess',tip:'Effusion, synovitis, osteophyte'},
+    ]},
+  ]},
+]},
+
+wrist:{title:'Wrist',sections:[
+  {id:'wr-dor',label:'DORSAL',badge:'b-pos',title:'Dorsal — extensor compartments',pos:'Prone or seated; wrist in slight palmar flexion',cats:[
+    {name:'1st compartment',items:[
+      {id:'apl',name:'Abductor pollicis longus',abbr:'APL',tip:'1st compartment; De Quervain tenosynovitis'},
+      {id:'epb',name:'Extensor pollicis brevis',abbr:'EPB',tip:'Check for separate subsheath (in ~30%)'},
+    ]},
+    {name:'2nd compartment',items:[
+      {id:'ecrl',name:'Extensor carpi radialis longus',abbr:'ECRL'},
+      {id:'ecrb',name:'Extensor carpi radialis brevis',abbr:'ECRB',tip:'Intersection syndrome at 4–8 cm proximal'},
+    ]},
+    {name:'3rd compartment',items:[
+      {id:'epl',name:'Extensor pollicis longus',abbr:'EPL',tip:"At Lister's tubercle; risk of rupture after distal radius fracture"},
+    ]},
+    {name:'4th compartment',items:[
+      {id:'edc',name:'Extensor digitorum communis',abbr:'EDC'},
+      {id:'ei', name:'Extensor indicis',abbr:'EI'},
+    ]},
+    {name:'5th compartment',items:[
+      {id:'edm',name:'Extensor digiti minimi',abbr:'EDM',tip:'Lateral to DRUJ'},
+    ]},
+    {name:'6th compartment',items:[
+      {id:'ecu',name:'Extensor carpi ulnaris',abbr:'ECU',tip:'ECU subsheath; dynamic in pronation/supination for instability'},
+    ]},
+    {name:'Dorsal joint & ligament',items:[
+      {id:'drc',  name:'Dorsal radiocarpal recess',abbr:'RC recess',tip:'Effusion; synovitis'},
+      {id:'slil', name:'Scapholunate interosseous ligament',abbr:'SLIL',tip:'Dorsal band; dynamic gap on ulnar deviation stress'},
+    ]},
+  ]},
+  {id:'wr-vol',label:'VOLAR',badge:'b-med',title:'Volar — carpal tunnel & flexors',pos:'Supine; wrist extended over a rolled towel',cats:[
+    {name:'Carpal tunnel',items:[
+      {id:'mn-wr',  name:'Median nerve',abbr:'MN',tip:'CSA at pisiform level; normal <10 mm²; wrist-to-forearm ratio'},
+      {id:'fpl',    name:'Flexor pollicis longus',abbr:'FPL'},
+      {id:'fds-wr', name:'Flexor digitorum superficialis ×4',abbr:'FDS'},
+      {id:'fdp-wr', name:'Flexor digitorum profundus ×4',abbr:'FDP'},
+      {id:'frt',    name:'Flexor retinaculum (transverse carpal lig.)',abbr:'TCL',tip:'Bowing on dynamic compression; assess thickness'},
+    ]},
+    {name:"Ulnar side / Guyon's canal",items:[
+      {id:'fcu',   name:"Flexor carpi ulnaris",abbr:'FCU',tip:'Pisiform enthesis'},
+      {id:'un-wr', name:"Ulnar nerve (Guyon's canal)",abbr:'UN',tip:'Between pisiform & hamate; assess CSA and motor branch'},
+      {id:'ua-wr', name:'Ulnar artery',abbr:'UA',tip:"Radial to ulnar nerve in Guyon's canal; hypothenar hammer"},
+    ]},
+    {name:'Radial side',items:[
+      {id:'fcr',   name:'Flexor carpi radialis',abbr:'FCR',tip:'Separate fibro-osseous tunnel at scaphoid waist'},
+      {id:'ra-wr', name:'Radial artery',abbr:'RA'},
+    ]},
+  ]},
+  {id:'wr-uln',label:'ULNAR',badge:'b-ant',title:'Ulnar side — TFCC &amp; DRUJ',pos:'Seated; hand pronated, forearm elevated on pillow; radial deviation opens ulnocarpal space; fist-load for dynamic ulnar variance',cats:[
+    {name:'DRUJ & related',items:[
+      {id:'druj',   name:'Distal radio-ulnar joint',abbr:'DRUJ',tip:'Short- & long-axis; assess in pronation AND maximal supination; effusion extends proximally to PQ level; synovitis, bony change, subluxation'},
+      {id:'pq-m',   name:'Pronator quadratus muscle',abbr:'PQ',tip:'Anterior forearm; denervation (AIN entrapment → atrophy/↑ echogenicity); DRUJ fluid visible deep to PQ on short-axis'},
+    ]},
+    {name:'TFCC — Disc Proper',items:[
+      {id:'tfcc-dp',name:'Disc proper (fibrocartilage disc)',abbr:'DP',tip:'Long-axis dorsal + ulnar approach; wrist flexion + radial deviation maximises view of sigmoid notch & foveal attachments; proximal & distal laminae identifiable peripherally; central DP avascular & thin — NOT reliably assessed sonographically (refer MRI if central tear suspected)'},
+    ]},
+    {name:'TFCC — Meniscus Homologue & Pre-Styloid Recess',items:[
+      {id:'tfcc-mh', name:'Meniscus homologue',abbr:'MH',tip:'Dorso-ulnar long-axis; dynamic radial/ulnar deviation — intact MH slides freely; 4 components: ulnar styloid body, radio-ulnar, collateral, distal; Nishikawa-tilt lesion = full detachment from triquetrum; deep tears not excludable sonographically'},
+      {id:'tfcc-psr',name:'Pre-styloid recess',abbr:'Pre-styloid recess',tip:'Narrow triangular synovial space between DP and MH; assess for fluid accumulation; gas bubbles may be seen on dynamic radial deviation (asymptomatic); pathological significance of isolated fluid unclear'},
+    ]},
+    {name:'TFCC — ECU Sub-Sheath',items:[
+      {id:'ecu-sub',name:'ECU sub-sheath',abbr:'ECU sub-sheath',tip:'Adheres ECU tendon in ulnar groove; key TFCC stabiliser; dynamic pronation/supination for subluxation; assess thickness and continuity; thins distally at hamate/5th MC base'},
+    ]},
+    {name:'TFCC — Palmar Ulnocarpal Ligaments',items:[
+      {id:'tfcc-ull',name:'Ulnolunate ligament',abbr:'ULL',tip:'Palmar ulnar approach; long-axis; transducer over distal ulna → lunate (bony landmark); confluent with UTL; arises from PDRUL/fovea; partial tear: hypoechogenicity + thickening; complete tear: discontinuity'},
+      {id:'tfcc-utl',name:'Ulnotriquetral ligament',abbr:'UTL',tip:'Palmar ulnar approach; long-axis; transducer distal ulna → triquetrum; wrist hyperextension assists visualisation; fibres also attach to palmar MH; assess with ULL simultaneously (often confluent)'},
+    ]},
+    {name:'TFCC — Distal Radioulnar Ligaments',items:[
+      {id:'tfcc-ddrul',name:'Dorsal distal radio-ulnar ligament',abbr:'DDRUL',tip:'Dorsal approach; long-axis; transducer perpendicular to radius/ulna long-axis; 2 layers: superficial (taut in pronation) + deep (taut in supination); fibrillar band; dynamic pronation/supination for ulnar attachment assessment'},
+      {id:'tfcc-pdrul',name:'Palmar distal radio-ulnar ligament',abbr:'PDRUL',tip:'Palmar approach; long-axis; 2 layers: superficial (taut in supination) + deep (taut in pronation); merges with ULL/UTL at fovea; assess both layers dynamically'},
+    ]},
+    {name:'Bony landmarks',items:[
+      {id:'uls',name:'Ulnar styloid',abbr:'Ulnar styloid',tip:'Avulsion fragment; enthesopathy; attachment for DP distal lamina, MH body & superficial DRUL fibres'},
+    ]},
+  ]},
+]},
+
+finger:{title:'Finger',sections:[
+  {id:'fi-vol',label:'VOLAR',badge:'b-med',title:'Volar — flexor tendons & pulleys',pos:'Hand supinated; finger slightly extended on a towel',cats:[
+    {name:'Flexor tendons',items:[
+      {id:'fds-fi',name:'FDS tendon',abbr:'FDS',tip:'Superficial; splits at proximal phalanx to allow FDP passage'},
+      {id:'fdp-fi',name:'FDP tendon',abbr:'FDP',tip:'Deep; inserts distal phalanx — "jersey finger" at distal attachment'},
+    ]},
+    {name:'Pulleys',items:[
+      {id:'a1',name:'A1 pulley',abbr:'A1',tip:'MCP level; trigger finger — normal thickness <0.5 mm'},
+      {id:'a2',name:'A2 pulley',abbr:'A2',tip:"Proximal phalanx; most important; climber's pulley injury"},
+      {id:'a4',name:'A4 pulley',abbr:'A4',tip:'Middle phalanx'},
+    ]},
+    {name:'Volar plates',items:[
+      {id:'vp-mcp',name:'Volar plate (MCP)',abbr:'VP MCP'},
+      {id:'vp-pip',name:'Volar plate (PIP)',abbr:'VP PIP',tip:'Most commonly injured volar plate'},
+    ]},
+  ]},
+  {id:'fi-dor',label:'DORSAL',badge:'b-pos',title:'Dorsal — extensor tendons',pos:'Hand pronated; finger slightly flexed on table',cats:[
+    {name:'Extensor mechanism',items:[
+      {id:'sag', name:'Sagittal bands / extensor hood (MCP)',abbr:'Sagittal bands',tip:'Dynamic: assess tendon subluxation in flexion'},
+      {id:'cs',  name:'Central slip (PIP)',abbr:'Central slip',tip:'Boutonni\u00e8re deformity on complete rupture'},
+      {id:'lb',  name:'Terminal extensor / lateral bands (DIP)',abbr:'Lateral bands',tip:'Mallet finger on rupture'},
+    ]},
+  ]},
+  {id:'fi-col',label:'COLLATERAL',badge:'b-lat',title:'Collateral ligaments & joints',pos:'Finger extended; varus/valgus stress for dynamic',cats:[
+    {name:'Ligaments',items:[
+      {id:'rcl-fi',name:'Radial collateral ligament',abbr:'RCL',tip:'Radial deviation stress test'},
+      {id:'ucl-fi',name:'Ulnar collateral ligament',abbr:'UCL',tip:"Thumb UCL — 'gamekeeper's thumb'; assess for Stener lesion"},
+    ]},
+    {name:'Joints',items:[
+      {id:'mcp-j',name:'MCP joint recess',abbr:'MCP',tip:'Effusion, synovitis, erosion'},
+      {id:'pip-j',name:'PIP joint recess',abbr:'PIP'},
+      {id:'dip-j',name:'DIP joint recess',abbr:'DIP'},
+    ]},
+  ]},
+]},
+
+hip:{title:'Hip',sections:[
+  {id:'hi-ant',label:'ANTERIOR',badge:'b-ant',title:'Anterior',pos:'Supine; hip neutral (mild external rotation for iliopsoas)',cats:[
+    {name:'Joint',items:[
+      {id:'hip-jt',name:'Hip joint recess (anterior)',abbr:'Hip joint',tip:'Normal fluid <5–7 mm; cartilage & femoral head contour'},
+    ]},
+    {name:'Tendons',items:[
+      {id:'ilp',name:'Iliopsoas tendon',abbr:'Iliopsoas',tip:'At iliopectineal eminence; dynamic in flexion for snapping hip'},
+      {id:'rf', name:'Rectus femoris',abbr:'RF',tip:'Direct (AIIS) & indirect (iliac groove) heads'},
+      {id:'sar',name:'Sartorius',abbr:'Sartorius',tip:'ASIS origin'},
+    ]},
+    {name:'Bursa',items:[
+      {id:'ipb',name:'Iliopsoas bursa',abbr:'IP bursa',tip:'Largest bursa in body; communicates with joint in ~15%'},
+    ]},
+    {name:'Neurovascular',items:[
+      {id:'fn',   name:'Femoral nerve',abbr:'FN',tip:'Lateral to femoral artery within femoral triangle'},
+      {id:'fa',   name:'Femoral artery & vein',abbr:'FA/FV'},
+      {id:'lfcn', name:'Lateral femoral cutaneous nerve',abbr:'LFCN',tip:'Meralgia paraesthetica — at inguinal ligament'},
+    ]},
+  ]},
+  {id:'hi-lat',label:'LATERAL',badge:'b-lat',title:'Lateral — greater trochanter',pos:'Lateral decubitus; affected side up',cats:[
+    {name:'Tendons',items:[
+      {id:'gmed',name:'Gluteus medius tendon',abbr:'Gmed',tip:'Superior & posterior facets of GT; most commonly torn'},
+      {id:'gmin',name:'Gluteus minimus tendon',abbr:'Gmin',tip:'Anterior facet of GT; tendinopathy / tear'},
+    ]},
+    {name:'Bursae',items:[
+      {id:'sgmxb',name:'Subgluteus maximus bursa',abbr:'SGmax bursa',tip:'Superficial to Gmed at posterior GT'},
+      {id:'sgmdb',name:'Subgluteus medius bursa',abbr:'SGmed bursa'},
+      {id:'sgmnb',name:'Subgluteus minimus bursa',abbr:'SGmin bursa'},
+    ]},
+    {name:'Other',items:[
+      {id:'itb-hi',name:'Iliotibial band',abbr:'ITB',tip:'Dynamic: snapping IT band over GT'},
+    ]},
+  ]},
+  {id:'hi-pos',label:'POSTERIOR',badge:'b-pos',title:'Posterior',pos:'Lateral decubitus or prone',cats:[
+    {name:'Tendons',items:[
+      {id:'pir',name:'Piriformis tendon',abbr:'Piriformis',tip:'Medial facet of GT insertion; piriformis syndrome'},
+      {id:'ham',name:'Proximal hamstrings (conjoint tendon)',abbr:'Hamstrings',tip:'Ischial tuberosity: avulsion / proximal tendinopathy'},
+    ]},
+    {name:'Nerve & bursa',items:[
+      {id:'sn',  name:'Sciatic nerve',abbr:'SN',tip:'Between Gmax & external rotators; dynamic piriformis compression test'},
+      {id:'igb', name:'Ischiogluteal bursa',abbr:'IG bursa',tip:'Between ischial tuberosity & Gmax'},
+    ]},
+  ]},
+]},
+
+knee:{title:'Knee',sections:[
+  {id:'kn-ant',label:'ANTERIOR',badge:'b-ant',title:'Anterior',pos:'Supine; knee extended for effusion; 30° flexed for tendons',cats:[
+    {name:'Tendons',items:[
+      {id:'qdt',name:'Quadriceps tendon',abbr:'QDT',tip:'3-layer structure; assess at superior patella'},
+      {id:'ptl',name:'Patellar tendon (ligament)',abbr:'PTL',tip:'Inferior patellar pole → tibial tuberosity; long & short axis'},
+    ]},
+    {name:'Bursae & fat pad',items:[
+      {id:'ppb',name:'Prepatellar bursa',abbr:'PPB',tip:'Anterior to patella; assess for bursitis'},
+      {id:'sib',name:'Superficial infrapatellar bursa',abbr:'Sup. IFB'},
+      {id:'dib',name:'Deep infrapatellar bursa',abbr:'Deep IFB',tip:'Between patellar tendon & tibia'},
+      {id:'hfp',name:"Hoffa's fat pad",abbr:'HFP',tip:'Assess for edema, scarring, Hoffa impingement'},
+    ]},
+    {name:'Joint recesses',items:[
+      {id:'spr',    name:'Suprapatellar recess',abbr:'SPR',tip:'Best for effusion measurement; normal ≤4 mm; assess in extension'},
+      {id:'med-rec',name:'Medial joint recess',abbr:'Med. recess'},
+      {id:'lat-rec-kn',name:'Lateral joint recess',abbr:'Lat. recess'},
+    ]},
+  ]},
+  {id:'kn-med',label:'MEDIAL',badge:'b-med',title:'Medial',pos:'Supine; leg slightly externally rotated; knee ~30°',cats:[
+    {name:'Ligaments',items:[
+      {id:'smcl',name:'MCL — superficial layer',abbr:'sMCL',tip:'Femur to tibia; valgus stress test (dynamic)'},
+      {id:'dmcl',name:'MCL — deep layer',abbr:'dMCL',tip:'Menisco-femoral & menisco-tibial bundles'},
+    ]},
+    {name:'Meniscus & tendons',items:[
+      {id:'mm',  name:'Medial meniscus (body)',abbr:'MM',tip:'Triangular hyperechoic; peripheral tear → parameniscal cyst'},
+      {id:'pa',  name:'Pes anserinus tendons',abbr:'Pes anserinus',tip:'Sartorius / gracilis / semitendinosus'},
+      {id:'pab', name:'Pes anserinus bursa',abbr:'PA bursa'},
+      {id:'smt', name:'Semimembranosus tendon',abbr:'SMT',tip:'Posteromedial corner; assess at medial tibial condyle'},
+    ]},
+  ]},
+  {id:'kn-lat',label:'LATERAL',badge:'b-lat',title:'Lateral',pos:'Supine; leg slightly internally rotated; knee ~30°',cats:[
+    {name:'Ligaments',items:[
+      {id:'lcl',name:'Lateral collateral ligament (fibular collateral)',abbr:'LCL / FCL',tip:'Varus stress test (dynamic)'},
+      {id:'pfl',name:'Popliteofibular ligament',abbr:'PFL'},
+    ]},
+    {name:'Meniscus & tendons',items:[
+      {id:'lm',  name:'Lateral meniscus (body)',abbr:'LM',tip:'More mobile; discoid variant'},
+      {id:'itb', name:'Iliotibial band',abbr:'ITB',tip:'At lateral femoral condyle; ITB friction syndrome'},
+      {id:'bft', name:'Biceps femoris tendon',abbr:'BFT',tip:'Fibular head insertion'},
+      {id:'pop', name:'Popliteus tendon',abbr:'Popliteus',tip:'Intra-articular segment at femoral groove'},
+    ]},
+    {name:'Nerve',items:[
+      {id:'cpn',name:'Common peroneal nerve',abbr:'CPN',tip:'At fibular neck; CSA assessment'},
+    ]},
+  ]},
+  {id:'kn-pos',label:'POSTERIOR',badge:'b-pos',title:'Posterior',pos:'Prone; knee slightly flexed',cats:[
+    {name:'Cyst & joint',items:[
+      {id:'bk',    name:"Baker's cyst (popliteal cyst)",abbr:"Baker's",tip:'Between semimembranosus & med. gastrocnemius; communicates with joint'},
+      {id:'pos-kn',name:'Posterior joint recess',abbr:'Post. recess',tip:'Effusion, loose bodies, synovitis'},
+    ]},
+    {name:'Neurovascular',items:[
+      {id:'pop-av',name:'Popliteal artery & vein',abbr:'Pop. A/V',tip:'Aneurysm, DVT, entrapment'},
+      {id:'tn-kn', name:'Tibial nerve',abbr:'TN'},
+      {id:'cpn-pr',name:'Common peroneal nerve (bifurcation)',abbr:'CPN'},
+    ]},
+  ]},
+]},
+
+ankle:{title:'Ankle',sections:[
+  {id:'an-lat',label:'LATERAL',badge:'b-lat',title:'Lateral compartment',pos:'Supine, knee ~90°, foot slightly internally rotated',cats:[
+    {name:'Ligaments',items:[
+      {id:'atfl',  name:'Anterior talofibular ligament',abbr:'ATFL',tip:'Plantarflex foot — normal <2 mm; weakest lateral ligament'},
+      {id:'aitfl', name:'Anterior inferior tibiofibular ligament',abbr:'AITFL',tip:'Oblique scan at distal tibiofibular joint; fibrillar band'},
+      {id:'cfl',   name:'Calcaneofibular ligament',abbr:'CFL',tip:'Dorsiflex foot — lies deep to peroneal tendons'},
+      {id:'ptfl',  name:'Posterior talofibular ligament',abbr:'PTFL',tip:'Strongest lateral ligament; posteromedial course'},
+      {id:'ptibfl',name:'Posterior tibiofibular ligament',abbr:'Post. TBFL',tip:'Broader and thicker than anterior counterpart'},
+    ]},
+    {name:'Tendons',items:[
+      {id:'pl',    name:'Peroneus longus tendon',abbr:'PL',tip:'Oval cross-section; superficial to PB at malleolus'},
+      {id:'pb',    name:'Peroneus brevis tendon',abbr:'PB',tip:'Crescent / C-shaped; deep to PL; assess for longitudinal split'},
+      {id:'an-spr',name:'Superior peroneal retinaculum',abbr:'SPR',tip:'Dynamic: exclude tendon subluxation / dislocation'},
+    ]},
+    {name:'Joint',items:[
+      {id:'dtfj',name:'Distal tibiofibular joint',abbr:'DTFJ',tip:'Assess for widening or effusion'},
+    ]},
+  ]},
+  {id:'an-med',label:'MEDIAL',badge:'b-med',title:'Medial compartment',pos:'Supine, knee ~90°, foot slightly externally rotated',cats:[
+    {name:'Deltoid ligament',items:[
+      {id:'tnl',  name:'Tibionavicular ligament',abbr:'TNL',tip:'Superficial layer, anterior bundle'},
+      {id:'attl', name:'Anterior tibiotalar ligament',abbr:'ATTL',tip:'Deep layer — first to rupture in trauma; normal <2 mm'},
+      {id:'tcl',  name:'Tibiocalcaneal ligament',abbr:'TCL',tip:'Middle bundle; assess in full dorsiflexion'},
+      {id:'pttl', name:'Posterior tibiotalar ligament',abbr:'PTTL',tip:'Posterior bundle; assess in dorsiflexion'},
+    ]},
+    {name:'Tarsal tunnel tendons (Tom–Dick–Harry)',items:[
+      {id:'tp',  name:'Tibialis posterior tendon',abbr:'TP',tip:'Largest (4–6 mm); inserts at navicular tuberosity; spring ligament support'},
+      {id:'fdl', name:'Flexor digitorum longus tendon',abbr:'FDL'},
+      {id:'fhl', name:'Flexor hallucis longus tendon',abbr:'FHL'},
+    ]},
+    {name:'Neurovascular',items:[
+      {id:'tn-an',name:'Tibial nerve',abbr:'TN',tip:'Between TP and FDL; tarsal tunnel syndrome'},
+      {id:'pta',  name:'Posterior tibial artery & veins',abbr:'PTA'},
+    ]},
+    {name:'Spring ligament',items:[
+      {id:'spl',name:'Inferior calcaneonavicular (spring) ligament',abbr:'Spring lig.',tip:'Deep to TP; supports talar head & medial longitudinal arch'},
+    ]},
+  ]},
+  {id:'an-pos',label:'POSTERIOR',badge:'b-pos',title:'Posterior compartment',pos:'Prone, ankle hanging freely over table edge',cats:[
+    {name:'Tendons',items:[
+      {id:'at',   name:'Achilles tendon',abbr:'AT',tip:'Long-axis + short-axis; measure thickness on short-axis only'},
+      {id:'pla',  name:'Plantaris tendon',abbr:'Plantaris',tip:'Thin tendon medial to AT; may mimic AT partial tear'},
+    ]},
+    {name:'Bursae',items:[
+      {id:'rcb',   name:'Retrocalcaneal bursa',abbr:'RCB',tip:'Normal fluid <3 mm; anterior to AT insertion'},
+      {id:'sub-an',name:'Subcutaneous calcaneal bursa',abbr:'Sub. bursa',tip:'Visible only when inflamed'},
+    ]},
+    {name:'Joint recess',items:[
+      {id:'pttj',name:'Posterior tibiotalar recess',abbr:'Post. recess',tip:'Assess for joint effusion / synovitis'},
+    ]},
+  ]},
+  {id:'an-ant',label:'ANTERIOR',badge:'b-ant',title:'Anterior compartment',pos:'Supine, knee ~90°, plantar surface flat on table',cats:[
+    {name:'Tendons (medial → lateral)',items:[
+      {id:'ta',  name:'Tibialis anterior tendon',abbr:'TA',tip:'Largest anterior tendon; inserts at medial cuneiform & 1st metatarsal'},
+      {id:'ehl', name:'Extensor hallucis longus tendon',abbr:'EHL',tip:'Inserts at distal phalanx of hallux'},
+      {id:'edl', name:'Extensor digitorum longus tendon',abbr:'EDL',tip:'Divides into 4 slips at midfoot'},
+      {id:'pt2', name:'Peroneus tertius tendon',abbr:'PT',tip:'Most lateral; may be absent in some individuals'},
+    ]},
+    {name:'Retinacula',items:[
+      {id:'ser',name:'Superior extensor retinaculum',abbr:'Sup. ER',tip:'~1 mm hyperechoic band just proximal to ankle joint'},
+      {id:'ier',name:'Inferior extensor retinaculum',abbr:'Inf. ER',tip:'Y-shaped; stem on lateral side'},
+    ]},
+    {name:'Joint recess',items:[
+      {id:'attj',name:'Anterior tibiotalar recess',abbr:'Ant. recess',tip:'Normal effusion <3 mm; articular cartilage 2–4 mm'},
+    ]},
+  ]},
+]},
+
+mass:{title:'Soft Tissue Mass',sections:[
+  {id:'ms-loc',label:'LOCATION',badge:'b-gen',title:'Location & anatomical layer',pos:'',cats:[
+    {name:'Layer',items:[
+      {id:'ms-sub',name:'Subcutaneous',abbr:'Subcut.'},
+      {id:'ms-fas',name:'Fascial / subfascial',abbr:'Fascial'},
+      {id:'ms-inm',name:'Intramuscular',abbr:'Intramuscular'},
+      {id:'ms-ten',name:'Peritendinous / tendon sheath',abbr:'Peritendinous'},
+      {id:'ms-pnv',name:'Perineural / perivascular',abbr:'Perineural'},
+      {id:'ms-jxt',name:'Juxta-articular',abbr:'Juxta-articular'},
+    ]},
+  ]},
+  {id:'ms-cha',label:'CHARACTERISTICS',badge:'b-ant',title:'Sonographic characteristics',pos:'',cats:[
+    {name:'Morphology',items:[
+      {id:'ms-shp',name:'Shape',abbr:'Shape',tip:'Oval / round / lobulated / irregular'},
+      {id:'ms-mgn',name:'Margins',abbr:'Margins',tip:'Well-defined / ill-defined / infiltrative'},
+      {id:'ms-sz', name:'Size (3 dimensions)',abbr:'Size',tip:'Measure long-axis and short-axis in mm'},
+    ]},
+    {name:'Echogenicity',items:[
+      {id:'ms-ane',name:'Anechoic',abbr:'Anechoic'},
+      {id:'ms-hyp',name:'Hypoechoic',abbr:'Hypoechoic'},
+      {id:'ms-iso',name:'Isoechoic',abbr:'Isoechoic'},
+      {id:'ms-hpe',name:'Hyperechoic',abbr:'Hyperechoic'},
+      {id:'ms-mix',name:'Mixed / heterogeneous',abbr:'Mixed'},
+    ]},
+    {name:'Internal structure',items:[
+      {id:'ms-hom',name:'Homogeneous',abbr:'Homogeneous'},
+      {id:'ms-sep',name:'Septated',abbr:'Septated'},
+      {id:'ms-clc',name:'Calcification / posterior shadowing',abbr:'Calcification',tip:'Calcified / fibrous lesion'},
+      {id:'ms-gas',name:'Gas / dirty shadowing',abbr:'Gas'},
+    ]},
+    {name:'Posterior acoustic effect',items:[
+      {id:'ms-enh',name:'Posterior acoustic enhancement',abbr:'Enhancement',tip:'Cystic or fluid-containing lesion'},
+      {id:'ms-sha',name:'Posterior acoustic shadowing',abbr:'Shadowing'},
+      {id:'ms-non',name:'No posterior effect',abbr:'None'},
+    ]},
+  ]},
+  {id:'ms-dop',label:'DOPPLER',badge:'b-lat',title:'Doppler & dynamic assessment',pos:'',cats:[
+    {name:'Vascularity',items:[
+      {id:'ms-dav',name:'Avascular',abbr:'Avascular'},
+      {id:'ms-dpe',name:'Peripheral vascularity',abbr:'Peripheral'},
+      {id:'ms-dce',name:'Central vascularity',abbr:'Central'},
+      {id:'ms-dmx',name:'Mixed vascularity',abbr:'Mixed'},
+    ]},
+    {name:'Dynamic & relationships',items:[
+      {id:'ms-cmp',name:'Compressibility',abbr:'Compressible',tip:'Soft / firm / non-compressible on probe pressure'},
+      {id:'ms-mob',name:'Mobility / fixation',abbr:'Mobility',tip:'Mobile vs fixed to adjacent structure'},
+      {id:'ms-adj',name:'Adjacent structure involvement',abbr:'Adjacent',tip:'Nerve / vessel / bone / tendon — assess relationship & plane'},
+    ]},
+  ]},
+]},
+
+pmt:{title:'Pediatric Muscular Torticollis',sections:[
+  {id:'pt-aff',label:'AFFECTED SIDE',badge:'b-ant',title:'Affected SCM',pos:'Supine; head neutral; compare both sides systematically',cats:[
+    {name:'SCM muscle',items:[
+      {id:'scm-th', name:'SCM — thickness (short axis)',abbr:'Thickness',tip:'Measure at thickest point; compare with contralateral side'},
+      {id:'scm-eco',name:'SCM — echogenicity',abbr:'Echogenicity',tip:'Heterogeneous / increased echogenicity indicates fibrosis'},
+      {id:'scm-vas',name:'SCM — vascularity (Doppler)',abbr:'Vascularity'},
+      {id:'scm-mtj',name:'SCM — myotendinous junctions',abbr:'MTJ',tip:'Assess proximal (mastoid) & distal (sternal / clavicular) ends'},
+    ]},
+    {name:'Fibrotic pseudotumor',items:[
+      {id:'fib-pre',name:'Fibrotic mass / pseudotumor (present / absent)',abbr:'Pseudotumor',tip:'Fusiform mass within SCM belly'},
+      {id:'fib-loc',name:'Location within SCM',abbr:'Location',tip:'Upper / middle / lower third of muscle'},
+      {id:'fib-sz', name:'Size of lesion (3 dimensions)',abbr:'Size',tip:'Measure long-axis and short-axis in mm'},
+      {id:'fib-mgn',name:'Margins',abbr:'Margins',tip:'Well-defined vs ill-defined'},
+      {id:'fib-eco',name:'Echogenicity of lesion',abbr:'Echogenicity',tip:'Hypoechoic / heterogeneous / hyperechoic'},
+      {id:'fib-vas',name:'Lesion vascularity (Doppler)',abbr:'Vascularity'},
+    ]},
+  ]},
+  {id:'pt-con',label:'CONTRALATERAL',badge:'b-lat',title:'Contralateral SCM (reference)',pos:'',cats:[
+    {name:'Reference measurements',items:[
+      {id:'scm-ct',name:'Contralateral SCM — thickness',abbr:'CL thickness',tip:'Record for ratio comparison'},
+      {id:'scm-ce',name:'Contralateral SCM — echogenicity',abbr:'CL echogenicity'},
+      {id:'scm-cv',name:'Contralateral SCM — vascularity',abbr:'CL vascularity'},
+    ]},
+  ]},
+  {id:'pt-adj',label:'ADJACENT',badge:'b-pos',title:'Adjacent structures',pos:'',cats:[
+    {name:'Cervical structures',items:[
+      {id:'ln-pmt',name:'Cervical lymph nodes',abbr:'LN',tip:'Rule out reactive / pathological lymphadenopathy'},
+      {id:'ij-pmt',name:'Internal jugular vein',abbr:'IJV',tip:'Compression or thrombosis'},
+      {id:'ca-pmt',name:'Carotid artery',abbr:'CA'},
+      {id:'cl-pmt',name:'Clavicle / manubrium',abbr:'Clavicle',tip:'Bony deformity assessment'},
+    ]},
+  ]},
+]},
+
+ddh:{title:'Pediatric Hip — DDH',sections:[
+  {id:'ddh-cor',label:'CORONAL',badge:'b-ant',title:'Coronal view (Graf standard plane)',pos:'Lateral decubitus; hip neutral; linear transducer placed laterally',cats:[
+    {name:'Bony landmarks',items:[
+      {id:'ddh-il',  name:'Ilium (straight lateral wall)',abbr:'Ilium',tip:'Must be perfectly straight — reposition if curved before measuring angles'},
+      {id:'ddh-oss', name:'Bony acetabular roof',abbr:'Bony roof',tip:'Echogenic; assess concavity and coverage of femoral head'},
+      {id:'ddh-cart',name:'Cartilaginous acetabular roof',abbr:'Cart. roof',tip:'Hypoechoic; extends over femoral head'},
+      {id:'ddh-lab', name:'Labrum (fibrocartilaginous)',abbr:'Labrum',tip:'Echogenic triangular structure; assess for eversion / blunting'},
+      {id:'ddh-fh',  name:'Femoral head position & shape',abbr:'Femoral head',tip:'Spherical cartilaginous head; assess centering within acetabulum'},
+      {id:'ddh-isc', name:'Ischium (posterior wall)',abbr:'Ischium',tip:'Reference point for baseline; echogenic posterior stop'},
+    ]},
+    {name:'Graf angle measurements',items:[
+      {id:'ddh-alpha',name:'α (alpha) angle — bony coverage',abbr:'α angle',tip:'Normal ≥60°; Graf Type I ≥60°, IIa 50–59°, IIb/c 43–49°, III/IV <43°'},
+      {id:'ddh-beta', name:'β (beta) angle — cartilaginous coverage',abbr:'β angle',tip:'<55° normal; increasing β → less cartilaginous coverage; Type III >77°'},
+    ]},
+    {name:'Graf classification',items:[
+      {id:'ddh-type',name:'Graf type (I / IIa / IIb / IIc / IId / IIIa / IIIb / IV)',abbr:'Graf type',tip:'I: normal; IIa: physiologic immature (≤12wk); IIb: delayed ossification; IIc: critical; IId: decentering; IIIa/b: dislocated; IV: inverted labrum'},
+      {id:'ddh-age',name:'Age at examination',abbr:'Age',tip:'Correct for gestational age; IIa only valid ≤12 weeks'},
+    ]},
+  ]},
+  {id:'ddh-trx',label:'TRANSVERSE',badge:'b-med',title:'Transverse flexion view',pos:'Hip & knee flexed 90°; transducer perpendicular to lateral hip',cats:[
+    {name:'Femoral head position',items:[
+      {id:'ddh-trpos',name:'Femoral head position at rest',abbr:'Position',tip:'Centered / subluxated / dislocated relative to ischium'},
+      {id:'ddh-isch', name:'Ischium posterior wall reference',abbr:'Ischium (TRX)',tip:'Echogenic posterior acetabulum; femoral head should rest on it'},
+      {id:'ddh-meta', name:'Femoral metaphysis',abbr:'Metaphysis',tip:'Echogenic anterior landmark; assess relationship to acetabulum'},
+    ]},
+    {name:'Stability — dynamic stress tests',items:[
+      {id:'ddh-bar',name:'Barlow maneuver (posterior stress)',abbr:'Barlow',tip:'Hip/knee 90° flexed; adduct + posteriorly push; femoral head displaces → dislocatable'},
+      {id:'ddh-ort',name:'Ortolani maneuver (reduction)',abbr:'Ortolani',tip:'Abduct + anteriorly lift; femoral head returns → reducible (dislocated hip)'},
+      {id:'ddh-stb',name:'Overall stability assessment',abbr:'Stability',tip:'Stable / subluxatable / dislocatable / dislocated but reducible / irreducible'},
+    ]},
+  ]},
+  {id:'ddh-both',label:'BILATERAL',badge:'b-lat',title:'Bilateral comparison',pos:'Examine both hips; document each side independently',cats:[
+    {name:'Right hip',items:[
+      {id:'ddh-r-alpha',name:'Right α angle (°)',abbr:'R α'},
+      {id:'ddh-r-beta', name:'Right β angle (°)',abbr:'R β'},
+      {id:'ddh-r-type', name:'Right Graf type',abbr:'R type'},
+      {id:'ddh-r-stb',  name:'Right stability',abbr:'R stability'},
+    ]},
+    {name:'Left hip',items:[
+      {id:'ddh-l-alpha',name:'Left α angle (°)',abbr:'L α'},
+      {id:'ddh-l-beta', name:'Left β angle (°)',abbr:'L β'},
+      {id:'ddh-l-type', name:'Left Graf type',abbr:'L type'},
+      {id:'ddh-l-stb',  name:'Left stability',abbr:'L stability'},
+    ]},
+  ]},
+  {id:'ddh-trt',label:'TREATMENT',badge:'b-pos',title:'Treatment monitoring (Pavlik harness)',pos:'Omit stress maneuvers when in Pavlik harness unless surgeon requests',cats:[
+    {name:'Harness / follow-up',items:[
+      {id:'ddh-harness',name:'Pavlik harness in situ',abbr:'Harness',tip:'Document harness position; assess flexion angle'},
+      {id:'ddh-cover',  name:'Femoral head coverage improvement',abbr:'Coverage',tip:'Compare α angle with prior study; document trend'},
+      {id:'ddh-reduc',  name:'Reduction maintained',abbr:'Reduction',tip:'Femoral head centered in acetabulum in harness'},
+    ]},
+  ]},
+]},
+
+intervention:{title:'Intervention',special:'intervention'},
+others:{title:'Others',special:'freetext'},
+
+}; // end PAGES
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STRUCTURE-TYPE → FINDING OPTIONS
+// ══════════════════════════════════════════════════════════════════════════════
+const FINDING_SETS={
+  tendon:    ['Normal','Tendinosis','Tenosynovitis','Partial tear','Full-thickness tear',
+              'Calcific tendinopathy','Partial tear + calcification','Enthesopathy','Rupture','Other'],
+  ligament:  ['Normal','Thickening','Sprain / partial tear','Complete tear',
+              'Calcification','Enthesopathy','Other'],
+  fibrocartilage:['Normal','Thickening','Partial tear','Full-thickness tear',
+              'Degeneration / mucoid change','Calcification','Other'],
+  bone:      ['Normal','Cortical irregularity','Bone chip / avulsion fragment',
+              'Exostosis / osteophyte','Stress reaction','Enthesopathy','Other'],
+  joint:     ['Normal','Effusion','Synovitis / synovial hypertrophy','Loose body',
+              'Osteochondral lesion','Arthrosis / osteophyte','Other'],
+  bursa:     ['Normal','Bursitis','Septated bursitis','Calcification','Loose body','Other'],
+  nerve:     ['Normal','Swelling (↑ CSA)','Hypoechogenicity','Flattening','Subluxation','Other'],
+  muscle:    ['Normal','Strain / partial tear','Complete tear','Haematoma',
+              'Atrophy / denervation','Calcification','Other'],
+  vessel:    ['Normal','Thrombosis / DVT','Aneurysm','Stenosis / occlusion','Other'],
+  retinaculum:['Normal','Thickening','Partial tear','Complete tear','Other'],
+  pulley:    ['Normal','Thickening','Bowstringing — partial tear','Bowstringing — complete tear','Other'],
+  general:   ['Normal','Abnormal','Other'],
+};
+
+// Map item IDs that deviate from the default (tendon) to their finding-set key.
+// IDs not listed here default to 'tendon'.
+const ITEM_TYPES={
+  // ── Shoulder ──
+  'thl':'ligament','ri':'ligament',
+  'sub-cor':'bursa','sasd':'bursa',
+  'acj':'joint','pghj':'joint','sgn':'joint',
+  'imp':'general','bic-dyn':'general','ssc-dyn':'general',
+  // ── Elbow ──
+  'bra':'muscle',
+  'mn-el':'nerve','rn-el':'nerve','ba-el':'vessel',
+  'ant-rec':'joint','rcj':'joint','lat-rec':'joint','pos-rec':'joint',
+  'ucl-ant':'ligament','ucl-pos':'ligament',
+  'rcl-el':'ligament','lucl':'ligament','anl':'ligament',
+  'un-cub':'nerve',
+  // ── Wrist ──
+  'drc':'joint','slil':'ligament',
+  'mn-wr':'nerve','frt':'retinaculum',
+  'un-wr':'nerve','ua-wr':'vessel','ra-wr':'vessel',
+  'druj':'joint','pq-m':'muscle',
+  'tfcc-dp':'fibrocartilage','tfcc-mh':'fibrocartilage','tfcc-psr':'joint',
+  'ecu-sub':'retinaculum',
+  'tfcc-ull':'ligament','tfcc-utl':'ligament',
+  'tfcc-ddrul':'ligament','tfcc-pdrul':'ligament',
+  'uls':'bone',
+  // ── Finger ──
+  'a1':'pulley','a2':'pulley','a4':'pulley',
+  'vp-mcp':'ligament','vp-pip':'ligament',
+  'rcl-fi':'ligament','ucl-fi':'ligament',
+  'mcp-j':'joint','pip-j':'joint','dip-j':'joint',
+  // ── Hip ──
+  'hip-jt':'joint',
+  'ipb':'bursa','igb':'bursa',
+  'sgmxb':'bursa','sgmdb':'bursa','sgmnb':'bursa',
+  'fn':'nerve','lfcn':'nerve','sn':'nerve','fa':'vessel',
+  'itb-hi':'ligament',
+  // ── Knee ──
+  'ppb':'bursa','sib':'bursa','dib':'bursa','pab':'bursa','bk':'bursa',
+  'hfp':'general',
+  'spr':'joint','med-rec':'joint','lat-rec-kn':'joint','pos-kn':'joint',
+  'smcl':'ligament','dmcl':'ligament','lcl':'ligament','pfl':'ligament','itb':'ligament',
+  'mm':'fibrocartilage','lm':'fibrocartilage',
+  'cpn':'nerve','cpn-pr':'nerve','tn-kn':'nerve',
+  'pop-av':'vessel',
+  // ── Ankle ──
+  'atfl':'ligament','aitfl':'ligament','cfl':'ligament','ptfl':'ligament','ptibfl':'ligament',
+  'tnl':'ligament','attl':'ligament','tcl':'ligament','pttl':'ligament','spl':'ligament',
+  'an-spr':'retinaculum','ser':'retinaculum','ier':'retinaculum',
+  'dtfj':'joint','attj':'joint','pttj':'joint',
+  'tn-an':'nerve','pta':'vessel',
+  'rcb':'bursa','sub-an':'bursa',
+};
+
+function getFindingSet(itemId){
+  return FINDING_SETS[ITEM_TYPES[itemId]||'tendon']||FINDING_SETS.tendon;
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════════════════════
+let currentKey=null, pageState={}, sideValue='Right';
+
+function initState(key){
+  pageState={};
+  sideValue='Right';
+  const pg=PAGES[key];
+  if(!pg||pg.special)return;
+  pg.sections.forEach(s=>s.cats.forEach(c=>c.items.forEach(it=>{
+    pageState[it.id]={checked:false,finding:'',note:''};
+  })));
+}
+
+// 
+// HOME
+// 
+function buildHome(){
+  const g=document.getElementById('menu-grid');
+  g.innerHTML='';
+  MENUS.forEach(m=>{
+    const d=document.createElement('div');
+    d.className='menu-card';
+    d.innerHTML=`<span class="mc-icon">${m.icon}</span><div class="mc-lbl">${m.label}</div><div class="mc-dsc">${m.desc}</div>`;
+    d.onclick=()=>openPage(m.key);
+    g.appendChild(d);
+  });
+}
+
+function goHome(){
+  document.getElementById('home').style.display='block';
+  document.getElementById('detail').style.display='none';
+  currentKey=null;
+}
+
+// 
+// OPEN PAGE
+// 
+function openPage(key){
+  currentKey=key;
+  initState(key);
+  const pg=PAGES[key];
+  document.getElementById('home').style.display='none';
+  document.getElementById('detail').style.display='block';
+  document.getElementById('pg-title').textContent=pg.title;
+  document.getElementById('pdate').value=new Date().toISOString().split('T')[0];
+  document.getElementById('pname').value='';
+  document.getElementById('pid').value='';
+  document.getElementById('others-ta').value='';
+  document.querySelectorAll('.sd-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.sd-btn').classList.add('active');
+  sideValue='Right';
+
+  const content=document.getElementById('pg-content');
+  content.innerHTML='';
+  const statsEl=document.getElementById('stats-bar');
+  const progEl=document.getElementById('prog-wrap');
+  const othersEl=document.getElementById('others-box');
+
+  if(key==='mass'){
+    renderMassWorkflow();
+    return;
+  }
+
+  if(key==='pmt'){
+    renderTorticollisWorkflow();
+    return;
+  }
+
+  if(key==='ddh'){
+    renderDDHWorkflow();
+    return;
+  }
+
+  if(pg.special){
+    statsEl.style.display='none';
+    progEl.style.display='none';
+    othersEl.style.display='none';
+    const ta=pg.special==='intervention'
+      ?'placeholder="Procedure notes — indication, target structure, needle size & gauge, approach, guidance technique, injectate (drug / volume / concentration), patient tolerance, complications..."'
+      :'placeholder="Free text — examination findings, clinical notes, measurements, impressions..."';
+    content.innerHTML=`<div class="free-box"><textarea class="free-ta" id="free-ta" ${ta}></textarea></div>`;
+  } else {
+    statsEl.style.display='grid';
+    progEl.style.display='block';
+    othersEl.style.display='block';
+    pg.sections.forEach((sec,si)=>{
+      const div=document.createElement('div');
+      div.className='section';
+      div.innerHTML=`
+        <div class="sec-hd" onclick="toggleSec('bd-${sec.id}','ca-${sec.id}')">
+          <span class="badge ${sec.badge}">${sec.label}</span>
+          <span class="sec-ttl">${sec.title}</span>
+          ${sec.pos?`<span class="sec-pos">${sec.pos}</span>`:''}
+          <span class="caret${si===0?' open':''}" id="ca-${sec.id}">&#9654;</span>
+        </div>
+        <div class="sec-bd${si===0?' open':''}" id="bd-${sec.id}">
+          ${sec.cats.map(cat=>`
+            <div class="cat-lbl">${cat.name}</div>
+            ${cat.items.map(it=>`
+              <div class="row">
+                <input type="checkbox" class="cb" id="cb-${it.id}" onchange="onCheck('${it.id}',this)">
+                <div>
+                  <span class="sname">${it.name}</span><span class="sabb">(${it.abbr})</span>
+                  ${it.tip?`<span class="stip">${it.tip}</span>`:''}
+                </div>
+                <select class="fsel" id="sel-${it.id}" onchange="onFinding('${it.id}',this)" disabled>
+                  <option value="">&#8212;</option>
+                  ${getFindingSet(it.id).map(o=>`<option value="${o}">${o}</option>`).join('')}
+                </select>
+              </div>
+              <div class="note-row" id="nr-${it.id}">
+                <textarea class="note-inp" id="ni-${it.id}" placeholder="Select findings above to append — or type freely" rows="1" oninput="onNote('${it.id}',this.value)"></textarea>
+              </div>
+            `).join('')}
+          `).join('')}
+        </div>`;
+      content.appendChild(div);
+    });
+    updateStats();
+  }
+}
+
+function toggleSec(bdId,caId){
+  document.getElementById(bdId).classList.toggle('open');
+  document.getElementById(caId).classList.toggle('open');
+}
+
+function setSide(s,el){
+  sideValue=s;
+  document.querySelectorAll('.sd-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// CHECKLIST LOGIC
+// ══════════════════════════════════════════════════════════════════════════════
+function onCheck(id,el){
+  if(!pageState[id])return;
+  pageState[id].checked=el.checked;
+  const sel=document.getElementById('sel-'+id);
+  const nr=document.getElementById('nr-'+id);
+  sel.disabled=!el.checked;
+  if(!el.checked){
+    sel.value='';sel.className='fsel';
+    pageState[id].finding='';
+    pageState[id].note='';
+    if(nr)nr.style.display='none';
+    const ni=document.getElementById('ni-'+id);
+    if(ni)ni.value='';
+  } else {
+    sel.value='';sel.className='fsel';
+    if(nr)nr.style.display='block';
+  }
+  updateStats();
+}
+
+function onFinding(id,el){
+  if(!pageState[id])return;
+  const val=el.value;
+  if(!val)return;
+  const ni=document.getElementById('ni-'+id);
+  const cur=(ni?ni.value:'').trim();
+  if(val==='Normal'){
+    pageState[id].finding='Normal';
+    pageState[id].note='Normal';
+    if(ni)ni.value='Normal';
+  } else {
+    // Append to note; replace 'Normal' if it was the only entry
+    const newNote=(cur===''||cur==='Normal')?val:(cur+'; '+val);
+    pageState[id].finding='abnormal';
+    pageState[id].note=newNote;
+    if(ni)ni.value=newNote;
+  }
+  // Reset dropdown to placeholder but colour it by current status
+  el.value='';
+  const st=pageState[id].finding;
+  el.className='fsel'+(st==='Normal'?' fnormal':st==='abnormal'?' fabnorm':'');
+  document.getElementById('nr-'+id).style.display='block';
+  updateStats();
+}
+
+function onNote(id,val){
+  if(!pageState[id])return;
+  pageState[id].note=val;
+  const t=val.trim();
+  pageState[id].finding=!t?'':t==='Normal'?'Normal':'abnormal';
+  const sel=document.getElementById('sel-'+id);
+  if(sel){
+    const st=pageState[id].finding;
+    sel.className='fsel'+(st==='Normal'?' fnormal':st==='abnormal'?' fabnorm':'');
+  }
+  updateStats();
+}
+
+function updateStats(){
+  let total=0,normal=0,abnormal=0,all=0;
+  const pg=PAGES[currentKey];
+  if(!pg||pg.special)return;
+  pg.sections.forEach(s=>s.cats.forEach(c=>c.items.forEach(it=>{
+    all++;
+    const st=pageState[it.id];
+    if(st&&st.checked){
+      total++;
+      if(st.finding==='Normal')normal++;
+      else if(st.finding==='abnormal')abnormal++;
+    }
+  })));
+  document.getElementById('s-total').textContent=total;
+  document.getElementById('s-normal').textContent=normal;
+  document.getElementById('s-abnorm').textContent=abnormal;
+  document.getElementById('s-pct').textContent=Math.round(total/all*100)+'%';
+  document.getElementById('prog-fill').style.width=Math.round(total/all*100)+'%';
+  document.getElementById('prog-lbl').textContent=`${total} / ${all} structures examined`;
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════════
+// SOFT TISSUE MASS WORKFLOW
+// ══════════════════════════════════════════════════════════════════════════════
+const MASS_TUMORS=[
+  'Lung cancer','Breast cancer','Melanoma / skin cancer','Colorectal cancer','Renal cell carcinoma','Thyroid cancer','Head and neck cancer','Prostate cancer','Gynecologic cancer','Hematologic malignancy / lymphoma','Sarcoma history','Unknown primary','Other malignancy'
+];
+const MASS_SITES={
+  'Upper extremity':['Shoulder / deltoid','Upper arm','Elbow','Forearm','Wrist','Hand / finger','Axilla'],
+  'Lower extremity':['Hip / groin','Buttock','Thigh','Knee / popliteal fossa','Calf','Ankle','Foot / toe'],
+  'Trunk':['Chest wall','Abdominal wall','Back','Paraspinal','Flank','Sacrococcygeal / buttock region'],
+  'Head / neck':['Scalp','Face','Neck anterior','Neck posterior','Supraclavicular region'],
+  'Postoperative / scar region':['Postoperative scar','Injection site','Radiotherapy field','Amputation stump'],
+  'Other':['Other / free text']
+};
+const locDxMap={
+  'Shoulder / deltoid':['AC joint cyst','Paralabral cyst','SASD bursitis','Elastofibroma','Lipoma','Peripheral nerve sheath tumor'],
+  'Elbow':['Olecranon bursitis','Peripheral nerve sheath tumor','Epitrochlear lymph node','Tumoral calcinosis','Lipoma'],
+  'Wrist':['Ganglion cyst','TGCT / giant cell tumor of tendon sheath','Peripheral nerve sheath tumor','Glomus tumor','Palmar fibromatosis','Lipoma'],
+  'Hand / finger':['Ganglion cyst','TGCT / giant cell tumor of tendon sheath','Glomus tumor','Epidermal inclusion cyst','Foreign body granuloma','Dupuytren / palmar fibromatosis'],
+  'Hip / groin':['Hernia','Iliopsoas bursitis','Morel-Lavallee lesion','Intramuscular myxoma','Lymph node','Lipoma'],
+  'Thigh':['Lipoma','Hematoma / organizing hematoma','Intramuscular myxoma','Vascular malformation','Sarcoma / metastasis'],
+  'Knee / popliteal fossa':['Baker cyst','Parameniscal cyst','Prepatellar bursitis','Morel-Lavallee lesion','Joint effusion / synovitis'],
+  'Calf':['Hematoma / muscle tear','Baker cyst rupture','Vascular malformation','Peripheral nerve sheath tumor','Sarcoma / metastasis'],
+  'Ankle':['Ganglion cyst','Peripheral nerve sheath tumor','Vascular malformation','Lipoma'],
+  'Foot / toe':['Ganglion cyst','Morton neuroma','Plantar fibromatosis','Foreign body granuloma','Synovial cyst','Peripheral nerve sheath tumor'],
+  'Back':['Lipoma','Epidermal inclusion cyst','Elastofibroma','Metastasis / lymphoma','Abscess'],
+  'Abdominal wall':['Desmoid / fibromatosis','Hernia','Lipoma','Endometriosis in scar','Hematoma'],
+  'Paraspinal':['Lipoma','Abscess','Metastasis / lymphoma','Peripheral nerve sheath tumor']
+};
+function opt(arr, blank='Select'){return `<option value="">${blank}</option>`+arr.map(x=>`<option>${x}</option>`).join('');}
+
+const MASS_MAX=6;
+const MASS_COUNT_LABELS=['Single lesion','2 lesions','3 lesions','4 lesions','5 lesions','6 lesions or more'];
+function massCountNumber(){
+  const v=val('massCount')||'Single lesion';
+  if(v==='Single lesion')return 1;
+  const n=parseInt(v,10);
+  return isNaN(n)?6:Math.min(Math.max(n,1),6);
+}
+function lesionSuffix(){
+  const n=parseInt(val('activeMass')||'1',10);
+  return Math.min(Math.max(isNaN(n)?1:n,1),MASS_MAX);
+}
+function lid(base,n){return `${base}_${n}`;}
+function lesionTabs(){
+  return `<div class="lesion-tabs" id="lesionTabs">${Array.from({length:MASS_MAX},(_,i)=>`<button type="button" class="lesion-tab ${i===0?'active':''}" data-lesion="${i+1}" onclick="setActiveLesion(${i+1})">Mass ${i+1}</button>`).join('')}</div>`;
+}
+function lesionOptions(){return Array.from({length:MASS_MAX},(_,i)=>`<option value="${i+1}">Mass ${i+1}</option>`).join('');}
+function lesionLocalizationPanel(n){return `<div class="lesion-panel lesion-panel-${n} ${n===1?'active':''}">
+  <div class="lesion-panel-title">Mass ${n}: sonographic localization</div>
+  ${field(lid('massLabel',n),'Lesion label / landmark','text',`optional, e.g., largest mass, dorsal wrist mass`)}
+  ${selectField(lid('layer',n),'Sonographic layer / compartment',opt(['Dermal','Dermal-subcutaneous','Subcutaneous fat','Superficial fascia','Deep to fascia','Intermuscular','Intramuscular','Submuscular','Tendon sheath-related','Nerve-related','Joint-related','Bursa-related','Juxtacortical / periosteal','Vascular-related','Lymph node region','Uncertain']))}
+  ${selectField(lid('relation',n),'Primary relationship seen on US',opt(['No specific structure','Skin tract / punctum','Joint communication','Tendon sheath relation','Moves with tendon','Does not move with tendon','Nerve continuity','Vascular continuity','Fascial defect','Bone cortex involvement','Uncertain']))}
+  ${field(lid('depth',n),'Depth from skin surface','number','mm')}
+</div>`;}
+function lesionMorphPanel(n){return `<div class="lesion-panel lesion-panel-${n} ${n===1?'active':''}">
+  <div class="lesion-panel-title">Mass ${n}: size, morphology, and internal composition</div>
+  ${field(lid('sizeL',n),'Longest dimension','number','mm')}
+  ${field(lid('sizeAP',n),'AP dimension','number','mm')}
+  ${field(lid('sizeT',n),'Transverse dimension','number','mm')}
+  ${selectField(lid('shape',n),'Shape',opt(['Oval','Round','Lobulated','Fusiform','Tubular','Irregular','Plaque-like']))}
+  ${selectField(lid('orientation',n),'Long-axis orientation',opt(['Parallel to skin','Perpendicular to skin','Along tendon','Along nerve','Along muscle fiber','Not applicable']))}
+  ${selectField(lid('margin',n),'Margin',opt(['Well-defined','Partially defined','Ill-defined','Infiltrative']))}
+  ${selectField(lid('capsule',n),'Capsule',opt(['Present','Thin capsule','Thick capsule','Absent','Uncertain']))}
+  ${selectField(lid('compress',n),'Compressibility',opt(['Compressible','Partially compressible','Non-compressible','Firm','Painful compression','Not tested']))}
+  ${selectField(lid('mobility',n),'Mobility',opt(['Mobile','Fixed to skin','Fixed to fascia','Fixed to tendon sheath','Moves with tendon','Does not move with tendon','Moves with muscle contraction','Not tested']))}
+  ${selectField(lid('composition',n),'Cystic vs solid',opt(['Simple cystic','Complex cystic','Mixed cystic-solid','Solid','Indeterminate']))}
+  ${selectField(lid('echo',n),'Echogenicity vs muscle',opt(['Anechoic','Hypoechoic','Isoechoic','Hyperechoic','Mixed']))}
+  ${selectField(lid('texture',n),'Echotexture',opt(['Homogeneous','Heterogeneous','Laminated / whorled','Fascicular','Septated','Debris','Keratin-like echoes / pseudotestis','Cobblestone edema']))}
+  ${selectField(lid('fat',n),'Fat feature',opt(['No fat feature','Linear echogenic septa parallel to skin','Fat-like echotexture','Asymmetric fat lobulation','Uncertain']))}
+  ${selectField(lid('calc',n),'Calcification / mineralization',opt(['Absent','Punctate calcification','Coarse calcification','Peripheral ossification','Phlebolith','Acoustic shadowing','Comet-tail / reverberation']))}
+  ${selectField(lid('acoustic',n),'Posterior acoustic feature',opt(['Posterior enhancement','Posterior shadowing','No change','Dirty shadowing','Comet-tail artifact']))}
+  ${selectField(lid('necrosis',n),'Internal cystic / necrotic area',opt(['Absent','Small cystic areas','Large cystic areas','Necrotic-appearing','Liquefaction']))}
+</div>`;}
+function lesionDopplerPanel(n){return `<div class="lesion-panel lesion-panel-${n} ${n===1?'active':''}">
+  <div class="lesion-panel-title">Mass ${n}: Doppler and surrounding tissue assessment</div>
+  ${selectField(lid('internalVasc',n),'Internal vascularity',opt(['Absent','Minimal','Mild','Moderate','Marked']))}
+  ${selectField(lid('peripheralVasc',n),'Peripheral vascularity',opt(['Absent','Rim','Mild','Marked']))}
+  ${selectField(lid('vascPattern',n),'Vascular pattern',opt(['Peripheral','Central','Mixed','Organized','Chaotic','Branching irregular','Not assessed']))}
+  ${selectField(lid('flowType',n),'Flow type',opt(['Arterial','Venous','Mixed','Low-flow','High-flow','Not assessed']))}
+  ${selectField(lid('vascularLesion',n),'Vascular lesion suspicion',opt(['No','Venous malformation','AVM / high-flow malformation','Pseudoaneurysm','Hypervascular tumor']))}
+  ${selectField(lid('surroundEdema',n),'Surrounding edema',opt(['Absent','Mild','Moderate','Marked']))}
+  ${selectField(lid('surroundHyperemia',n),'Surrounding hyperemia',opt(['Absent','Mild','Moderate','Marked']))}
+  ${selectField(lid('bone',n),'Bone cortex involvement',opt(['No','Cortical erosion','Periosteal reaction','Adjacent bone shadow limits assessment','Not assessed']))}
+</div>`;}
+function renderMassWorkflow(){
+  const statsEl=document.getElementById('stats-bar');
+  const progEl=document.getElementById('prog-wrap');
+  const othersEl=document.getElementById('others-box');
+  statsEl.style.display='none'; progEl.style.display='none'; othersEl.style.display='none';
+  const content=document.getElementById('pg-content');
+  content.innerHTML=`
+  <div class="mass-note"><b>Soft Tissue Mass guided workflow.</b> This page is ordered for real scanning: history → clinical site → ultrasound localization → lesion-by-lesion characterization → technique adequacy → impression. The anatomic layer is intentionally documented after sonographic visualization.</div>
+  ${massSection('1','Clinical history and risk factors','Before transducer placement',`
+    ${field('age','Age','number','years')}
+    ${selectField('duration','Duration',opt(['< 2 weeks','2 weeks–3 months','3–12 months','> 12 months','Unknown']))}
+    ${selectField('growth','Growth pattern',opt(['Stable','Slowly enlarging','Rapidly enlarging','Waxing and waning','Decreasing','Unknown']))}
+    ${selectField('pain','Pain / tenderness',opt(['No pain','Mild pain','Tender','Activity-related pain','Night pain','Unknown']))}
+    ${selectField('trauma','Trauma history',opt(['No','Recent trauma','Remote trauma','Repetitive minor trauma','Unknown']))}
+    ${selectField('bleeding','Anticoagulant / bleeding tendency',opt(['No','Anticoagulant','Antiplatelet','Coagulopathy','Hemophilia','Unknown']))}
+    ${selectField('surgery','Prior local surgery / injection / foreign body',opt(['No','Surgery','Injection','Foreign body suspicion','Post-radiotherapy','Unknown']))}
+    ${selectField('infection','Infection signs',opt(['No','Erythema / warmth','Fever','Drainage','Immunocompromised','Unknown']))}
+    ${selectField('knownCancer','History of malignancy',opt(['No','Yes','Unknown']))}
+    <div class="mass-field full" id="tumorBox" style="display:none"><label>Known malignancy type</label><div class="mass-checkboxes">${MASS_TUMORS.map(t=>`<label><input type="checkbox" class="mass-tumor" value="${t}">${t}</label>`).join('')}</div><div class="mass-small">Cancer history does not prove metastasis, but it lowers the threshold for MRI/CT correlation and tissue diagnosis when the lesion is solid, vascular, enlarging, multiple, or atypical.</div></div>
+  `)}
+  ${massSection('2','Clinical site before ultrasound','Where the patient points / palpation',`
+    ${selectField('region','Body region',opt(Object.keys(MASS_SITES)))}
+    ${selectField('site','Specific site','<option value="">Select region first</option>')}
+    ${field('siteText','Additional location detail','text','e.g., dorsal wrist, volar finger, medial thigh')}
+    ${selectField('palpable','Palpability / marker',opt(['Palpable by patient','Palpable by examiner','Marked with skin pen','Not palpable but seen on other imaging','Uncertain']))}
+    <div class="mass-panel"><h4>Location-weighted differential hints</h4><div class="mass-chiprow" id="locHints"><span class="mass-chip">Select site to show location-specific differentials</span></div></div>
+  `)}
+  ${massSection('3','Sonographic localization and lesion selection','After the target lesion is found',`
+    ${selectField('massCount','Number of sonographic masses',opt(MASS_COUNT_LABELS))}
+    ${selectField('activeMass','Currently editing',lesionOptions())}
+    <div class="mass-hint">Default workflow starts with one mass. If two or more masses are seen, change the number above; Mass 2–Mass 6 tabs will open with separate size, morphology, Doppler, and compartment fields.</div>
+    ${lesionTabs()}
+    ${Array.from({length:MASS_MAX},(_,i)=>lesionLocalizationPanel(i+1)).join('')}
+  `)}
+  ${massSection('4','Lesion size, morphology, and internal composition','Repeat for each mass if multiple',`
+    ${Array.from({length:MASS_MAX},(_,i)=>lesionMorphPanel(i+1)).join('')}
+    <div class="mass-alert" id="sizeAlert"></div>
+  `)}
+  ${massSection('5','Doppler and surrounding tissue assessment','Low-flow settings are important',`
+    ${Array.from({length:MASS_MAX},(_,i)=>lesionDopplerPanel(i+1)).join('')}
+  `)}
+  ${massSection('6','Ultrasound technique and adequacy','Document after actual scanning',`
+    ${multiCheckField('probe','Probe(s) actually used',['High-frequency linear','Hockey-stick / small footprint linear','Curvilinear','Other'],'Multiple probes may be selected when both superficial and deep assessment are needed.')}
+    ${selectField('adequacy','Image adequacy',opt(['Adequate','Limited by depth','Limited by pain','Limited by wound','Limited by body habitus']))}
+    ${selectField('planes','Scan planes acquired',opt(['Long axis + short axis','Long axis only','Short axis only','Extended field of view','Cine loop','Orthogonal still images + cine loop']))}
+    ${selectField('comparison','Comparison',opt(['Contralateral comparison done','Regional comparison only','Not done','Not applicable']))}
+    ${selectField('dynamic','Dynamic assessment performed',opt(['Compression','Muscle contraction','Tendon motion','Joint movement','Valsalva','Compression + Doppler','Not performed']))}
+    ${selectField('dopplerTechnique','Doppler actually used',opt(['Color Doppler','Power Doppler','Color + spectral Doppler','Power + spectral Doppler','Not performed']))}
+  `)}
+  ${massSection('7','Impression, differential diagnosis, and recommendation','Generated from history + US features',`
+    ${selectField('confidence','Diagnostic confidence',opt(['Diagnostic','Probable','Indeterminate - low risk','Indeterminate - suspicious','Suspicious for malignancy']))}
+    ${field('manualDx','Manual most likely diagnosis','text','optional')}
+    <div class="mass-panel"><h4>Auto red flags</h4><div class="mass-chiprow" id="flagBox"><span class="mass-chip green">No red flag calculated yet</span></div></div>
+    <div class="mass-panel"><h4>Suggested differential diagnosis</h4><div class="mass-chiprow" id="dxBox"><span class="mass-chip">Click “Generate suggestions”</span></div></div>
+    ${textArea('recommend','Recommendation / free text','Auto recommendation will be placed here; edit as needed.')}
+  `)}
+  <div class="btn-bar"><button class="btn mass-run" onclick="updateMassSuggestions()">Generate suggestions</button><button class="btn" onclick="clearMassForm()">Clear mass form</button></div>
+  <div class="mass-result"><h3>Preview: mass impression</h3><pre id="massPreview">Complete the form and click Generate suggestions.</pre></div>
+  `;
+  document.getElementById('region').addEventListener('change', updateSiteOptions);
+  document.getElementById('site').addEventListener('change', updateLocationHints);
+  document.getElementById('siteText').addEventListener('input', updateLocationHints);
+  document.getElementById('massCount').addEventListener('change',()=>{syncActiveMassOptions();updateLesionVisibility();updateMassSuggestions();});
+  document.getElementById('activeMass').addEventListener('change',()=>{setActiveLesion(lesionSuffix());});
+  document.getElementById('knownCancer').addEventListener('change',()=>{document.getElementById('tumorBox').style.display=(val('knownCancer')==='Yes')?'block':'none';updateMassSuggestions();});
+  content.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',()=>{updateDopplerAvailability();updateMassSuggestions();}));
+  content.querySelectorAll('input[type="number"]').forEach(el=>el.addEventListener('input',updateMassSuggestions));
+  syncActiveMassOptions(); updateLesionVisibility(); updateDopplerAvailability(); updateMassSuggestions();
+}
+function massSection(step,title,sub,body){return `<div class="mass-section"><div class="mass-hd" onclick="this.nextElementSibling.classList.toggle('closed')"><span class="mass-step">${step}</span><span class="mass-title">${title}</span><span class="mass-sub">${sub||''}</span><span class="caret open">▶</span></div><div class="mass-body">${body}</div></div>`;}
+function field(id,label,type,placeholder){return `<div class="mass-field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${placeholder||''}"></div>`;}
+function selectField(id,label,options){return `<div class="mass-field"><label for="${id}">${label}</label><select id="${id}">${options}</select></div>`;}
+function autoField(id,label,placeholder){return `<div class="mass-field"><label for="${id}">${label}</label><input id="${id}" type="text" class="auto-readonly" placeholder="${placeholder||'Auto-calculated'}" readonly></div>`;}
+function multiCheckField(id,label,items,note='',defaults=[]){const hasOther=items.includes('Other');const boxes=items.map(x=>`<label><input type="checkbox" class="multi-check" data-field="${id}" value="${x}"${defaults.includes(x)?' checked':''}>${x}</label>`).join('');const otherBox=hasOther?`<div class="mass-field full" id="${id}OtherBox" style="display:none">${field(id+'OtherText','Other — please specify','text','free text')}</div>`:'';return `<div class="mass-field full"><label>${label}</label><div class="mass-checkboxes probe-multi">${boxes}</div>${note?`<div class="mass-small">${note}</div>`:''}</div>${otherBox}`;}
+document.addEventListener('change',function(e){const t=e.target;if(t&&t.matches&&t.matches('input.multi-check[value="Other"]')){const fld=t.dataset.field;const box=document.getElementById(fld+'OtherBox');if(box){box.style.display=t.checked?'block':'none';if(!t.checked){const n=document.getElementById(fld+'OtherText');if(n)n.value='';}}}});
+function textArea(id,label,placeholder){return `<div class="mass-field full"><label for="${id}">${label}</label><textarea id="${id}" placeholder="${placeholder||''}"></textarea></div>`;}
+function val(id){const ms=Array.from(document.querySelectorAll(`input.multi-check[data-field="${id}"]`)); if(ms.length)return ms.filter(x=>x.checked).map(x=>x.value).join(' + '); const e=document.getElementById(id);return e?e.value:'';}
+function checkedTumors(){return Array.from(document.querySelectorAll('.mass-tumor:checked')).map(x=>x.value);}
+
+function updateDopplerAvailability(){
+  for(let n=1;n<=MASS_MAX;n++){
+    const iv=document.getElementById(lid('internalVasc',n));
+    const pv=document.getElementById(lid('peripheralVasc',n));
+    const pat=document.getElementById(lid('vascPattern',n));
+    const flow=document.getElementById(lid('flowType',n));
+    const vles=document.getElementById(lid('vascularLesion',n));
+    if(!iv||!pv||!pat||!flow||!vles) continue;
+    const noInternal=(iv.value==='Absent'||iv.value==='');
+    const noPeripheral=(pv.value==='Absent'||pv.value==='');
+    const noFlow=noInternal && noPeripheral;
+    [pat,flow].forEach(sel=>{
+      const first=sel.querySelector('option[value=""]');
+      if(first) first.textContent=noFlow?'Not applicable - no Doppler flow':'Select';
+      sel.disabled=noFlow;
+      if(noFlow) sel.value='';
+    });
+    const firstV=vles.querySelector('option[value=""]');
+    if(firstV) firstV.textContent=noFlow?'No vascular lesion suspected':'Select';
+    if(noFlow){
+      vles.value='No';
+      vles.disabled=true;
+    }else{
+      vles.disabled=false;
+    }
+  }
+}
+function setActiveLesion(n){
+  const count=massCountNumber(); n=Math.min(Math.max(n,1),count);
+  const sel=document.getElementById('activeMass'); if(sel)sel.value=String(n);
+  document.querySelectorAll('.lesion-tab').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.lesion,10)===n));
+  document.querySelectorAll('.lesion-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll(`.lesion-panel-${n}`).forEach(p=>p.classList.add('active'));
+  updateMassSuggestions();
+}
+function syncActiveMassOptions(){
+  const count=massCountNumber(); const sel=document.getElementById('activeMass'); if(!sel)return;
+  const cur=Math.min(parseInt(sel.value||'1',10)||1,count);
+  sel.innerHTML=Array.from({length:count},(_,i)=>`<option value="${i+1}">Mass ${i+1}</option>`).join('');
+  sel.value=String(cur);
+}
+function updateLesionVisibility(){
+  const count=massCountNumber();
+  document.querySelectorAll('.lesion-tab').forEach(b=>{const n=parseInt(b.dataset.lesion,10); b.style.display=n<=count?'inline-block':'none';});
+  setActiveLesion(Math.min(lesionSuffix(),count));
+}
+function inferSiteForHints(){
+  const s=val('site'); const t=(val('siteText')||'').toLowerCase();
+  if(locsForSite(s).length)return s;
+  if(t.includes('wrist'))return 'Wrist';
+  if(t.includes('finger')||t.includes('hand'))return 'Hand / finger';
+  if(t.includes('elbow'))return 'Elbow';
+  if(t.includes('shoulder')||t.includes('deltoid'))return 'Shoulder / deltoid';
+  if(t.includes('knee')||t.includes('popliteal'))return 'Knee / popliteal fossa';
+  if(t.includes('ankle'))return 'Ankle';
+  if(t.includes('foot')||t.includes('toe'))return 'Foot / toe';
+  if(t.includes('thigh'))return 'Thigh';
+  if(t.includes('calf'))return 'Calf';
+  if(t.includes('back'))return 'Back';
+  return s;
+}
+function locsForSite(s){return locDxMap[s]||[];}
+function updateSiteOptions(){
+  const r=val('region'); const site=document.getElementById('site');
+  site.innerHTML=(MASS_SITES[r]||[]).length?opt(MASS_SITES[r],'Select specific site'):'<option value="">Select region first</option>';
+  updateLocationHints(); updateMassSuggestions();
+}
+function updateLocationHints(){
+  const s=inferSiteForHints(); const hints=locsForSite(s); const box=document.getElementById('locHints');
+  if(!box)return;
+  box.innerHTML=hints.length?hints.map(x=>`<span class="mass-chip">${x}</span>`).join(''):'<span class="mass-chip">No site-specific hint available; use sonographic compartment and morphology.</span>';
+}
+function lesionData(n){
+  const base=['massLabel','layer','relation','depth','sizeL','sizeAP','sizeT','shape','orientation','margin','capsule','compress','mobility','composition','echo','texture','fat','calc','acoustic','necrosis','internalVasc','peripheralVasc','vascPattern','flowType','vascularLesion','surroundEdema','surroundHyperemia','bone'];
+  const d={}; base.forEach(id=>d[id]=val(lid(id,n))); d.index=n; return d;
+}
+function massData(n=lesionSuffix()){
+  const ids=['age','duration','growth','pain','trauma','bleeding','surgery','infection','knownCancer','region','site','siteText','palpable','massCount','probe','probeOtherText','adequacy','planes','comparison','dynamic','dopplerTechnique','confidence','manualDx','recommend'];
+  const d={}; ids.forEach(id=>d[id]=val(id)); d.tumors=checkedTumors(); d.count=massCountNumber(); Object.assign(d,lesionData(n)); return d;
+}
+function lesionFlagsAndDx(n){
+  const d=massData(n); const flags=[]; const dx=[];
+  const size=parseFloat(d.sizeL||'0'); const age=parseFloat(d.age||'0');
+  if(size>=50) flags.push(`Mass ${n}: size ≥ 5 cm`);
+  if(['Deep to fascia','Intermuscular','Intramuscular','Submuscular'].includes(d.layer)) flags.push(`Mass ${n}: deep location`);
+  if(d.growth==='Rapidly enlarging') flags.push('Rapid growth');
+  if(['Ill-defined','Infiltrative'].includes(d.margin)) flags.push(`Mass ${n}: ill-defined / infiltrative margin`);
+  if(['Marked'].includes(d.internalVasc)||['Chaotic','Branching irregular'].includes(d.vascPattern)) flags.push(`Mass ${n}: suspicious vascularity`);
+  if(d.knownCancer==='Yes') flags.push('Known malignancy history');
+  if(d.count>1) flags.push('Multiple sonographic masses');
+  if(d.bone&&d.bone!=='No'&&d.bone!=='Not assessed') flags.push(`Mass ${n}: bone involvement`);
+  if(age>=65 && d.composition==='Solid') flags.push(`Mass ${n}: older age with solid mass`);
+  if(d.duration&&d.duration!=='> 12 months'&&d.duration!=='Unknown'&&d.composition==='Solid'&&!d.manualDx) flags.push(`Mass ${n}: shorter history with nonspecific solid lesion`);
+  const locs=locsForSite(inferSiteForHints()); locs.forEach(x=>dx.push(x));
+  if(d.composition==='Simple cystic' && d.internalVasc==='Absent' && ['Joint communication','Tendon sheath relation'].includes(d.relation)) dx.unshift('Ganglion cyst / synovial cyst');
+  if(d.composition==='Complex cystic' && (d.infection!=='No'&&d.infection)) dx.unshift('Abscess / infected collection');
+  if(d.texture==='Keratin-like echoes / pseudotestis' || d.relation==='Skin tract / punctum') dx.unshift('Epidermal inclusion cyst');
+  if(d.fat==='Linear echogenic septa parallel to skin' && d.layer==='Subcutaneous fat' && ['Absent','Minimal',''].includes(d.internalVasc)) dx.unshift('Lipoma / lipomatous lesion');
+  if(d.fat && d.fat!=='No fat feature' && (d.internalVasc==='Marked'||d.vascPattern==='Branching irregular'||d.layer!=='Subcutaneous fat')) dx.unshift('Atypical lipomatous tumor / well-differentiated liposarcoma cannot be excluded');
+  if(d.relation==='Tendon sheath relation' && d.composition==='Solid' && d.echo==='Hypoechoic') dx.unshift('Tenosynovial giant cell tumor / fibroma of tendon sheath');
+  if(d.relation==='Nerve continuity') dx.unshift('Peripheral nerve sheath tumor');
+  if((d.trauma&&d.trauma!=='No') || (d.bleeding&&d.bleeding!=='No')) dx.unshift('Hematoma / organizing hematoma');
+  if(d.texture==='Laminated / whorled') dx.unshift('Organizing hematoma');
+  if(d.vascularLesion&&d.vascularLesion!=='No'&&d.vascularLesion!=='') dx.unshift(d.vascularLesion);
+  if(d.calc==='Phlebolith') dx.unshift('Venous malformation / hemangioma');
+  if(d.calc==='Peripheral ossification') dx.unshift('Myositis ossificans');
+  if(flags.length>=2 || d.knownCancer==='Yes' || d.confidence==='Suspicious for malignancy' || d.confidence==='Indeterminate - suspicious') dx.unshift('Malignant soft tissue tumor / metastasis / lymphoma');
+  return {d,flags,dx:[...new Set(dx.filter(Boolean))].slice(0,10)};
+}
+function updateMassSuggestions(){
+  if(!document.getElementById('massPreview'))return;
+  updateLocationHints();
+  const n=lesionSuffix(); const {d,flags,dx}=lesionFlagsAndDx(n);
+  document.getElementById('flagBox').innerHTML=flags.length?flags.map(x=>`<span class="mass-chip red">${x}</span>`).join(''):'<span class="mass-chip green">No major red flag from current entries</span>';
+  document.getElementById('dxBox').innerHTML=dx.length?dx.map(x=>`<span class="mass-chip">${x}</span>`).join(''):'<span class="mass-chip">Insufficient data for differential suggestion</span>';
+  const sizeAlert=document.getElementById('sizeAlert'); const size=parseFloat(d.sizeL||'0');
+  if(size>=50){sizeAlert.style.display='block'; sizeAlert.textContent=`Mass ${n} is ≥5 cm: consider MRI with contrast and specialist referral if not clearly benign.`;} else {sizeAlert.style.display='none';}
+  const rec=document.getElementById('recommend');
+  if(rec && (!rec.value || document.activeElement!==rec)){rec.value=autoRecommendation(d,flags,dx);}
+  document.getElementById('massPreview').textContent=massImpressionText(d,flags,dx);
+}
+function autoRecommendation(d,flags,dx){
+  if(d.knownCancer==='Yes') return 'Given the history of malignancy, metastatic disease or lymphoma should be considered. MRI/CT correlation and tissue diagnosis are recommended if the lesion is solid, vascular, infiltrative, enlarging, multiple, or atypical for a benign lesion.';
+  if(flags.length>=2 || dx.includes('Malignant soft tissue tumor / metastasis / lymphoma')) return 'Suspicious or indeterminate soft tissue mass. MRI with contrast is recommended for local characterization/staging. Referral to orthopedic oncology/tumor center is advised before biopsy or excision; biopsy route should be planned.';
+  if(dx.includes('Ganglion cyst / synovial cyst')) return 'Findings are most consistent with a benign cystic lesion such as ganglion/synovial cyst. Observation or ultrasound-guided aspiration/injection may be considered if symptomatic. MRI is suggested if deep extension, atypical solid component, or uncertain origin is present.';
+  if(dx.includes('Lipoma / lipomatous lesion')) return 'Findings are compatible with a superficial lipomatous lesion. Clinical follow-up is reasonable if asymptomatic and stable. MRI is recommended if rapid growth, pain, deep location, prominent vascularity, thick septa, calcification, or atypical features are present.';
+  if(dx.includes('Hematoma / organizing hematoma') || dx.includes('Organizing hematoma')) return 'Findings may represent hematoma/organizing hematoma in the appropriate context. Short-interval follow-up ultrasound is recommended to confirm interval decrease. MRI or biopsy should be considered if the lesion enlarges, persists, has internal vascularity, or lacks a convincing traumatic/bleeding history.';
+  if(dx.includes('Abscess / infected collection')) return 'Findings suggest abscess or infected fluid collection. Clinical correlation is required. Ultrasound-guided aspiration/drainage may be considered. Evaluate for deep extension, foreign body, osteomyelitis, or necrotizing infection if clinically suspected.';
+  return 'The lesion is indeterminate on ultrasound but without definite aggressive features from current entries. Consider short-interval ultrasound follow-up or MRI depending on clinical concern. Do not label as benign unless a specific benign diagnosis is supported.';
+}
+function massImpressionText(d,flags,dx){
+  const tumors=d.tumors.length?` Known malignancy: ${d.tumors.join(', ')}.`:'';
+  const size=[d.sizeL,d.sizeAP,d.sizeT].filter(Boolean).join(' × ');
+  const label=d.massLabel?`${d.massLabel} / `:'';
+  return `Current lesion: Mass ${d.index} ${label}${d.region||'region not specified'} / ${d.site||'site not specified'}\n\nMost likely / differential:\n${dx.length?dx.map(x=>'• '+x).join('\n'):'• Insufficient data'}\n\nRed flags:\n${flags.length?flags.map(x=>'• '+x).join('\n'):'• None calculated'}\n\nSummary:\n${d.count} sonographic mass(es). Active lesion Mass ${d.index}: ${d.layer||'layer not specified'}, ${size?size+' mm':'size not specified'}, ${d.composition||'composition not specified'}, ${d.echo||'echogenicity not specified'}, internal vascularity: ${d.internalVasc||'not specified'}.${tumors}\n\nRecommendation:\n${document.getElementById('recommend')?document.getElementById('recommend').value:autoRecommendation(d,flags,dx)}`;
+}
+function clearMassForm(){
+  document.querySelectorAll('#pg-content input,#pg-content select,#pg-content textarea').forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value='';});
+  document.getElementById('massCount').value='Single lesion'; document.getElementById('activeMass').value='1';
+  updateSiteOptions(); document.getElementById('tumorBox').style.display='none'; syncActiveMassOptions(); updateLesionVisibility(); updateDopplerAvailability(); updateMassSuggestions();
+}
+function addIf(lines,k,v){if(v)lines.push(`${k}: ${v}`);}
+function buildLesionReport(lines,n){
+  const d=massData(n); const add=(k,v)=>addIf(lines,k,v);
+  const size=[d.sizeL,d.sizeAP,d.sizeT].filter(Boolean).join(' × ') + (d.sizeL||d.sizeAP||d.sizeT?' mm':'');
+  lines.push('',`MASS ${n}${d.massLabel?': '+d.massLabel:''}`);
+  add('Depth from skin surface',d.depth?d.depth+' mm':''); add('Layer / compartment',d.layer); add('Primary relationship',d.relation);
+  add('Size',size); add('Shape',d.shape); add('Orientation',d.orientation); add('Margin',d.margin); add('Capsule',d.capsule); add('Compressibility',d.compress); add('Mobility',d.mobility); add('Cystic vs solid',d.composition); add('Echogenicity vs muscle',d.echo); add('Echotexture',d.texture); add('Fat feature',d.fat); add('Calcification / mineralization',d.calc); add('Posterior acoustic feature',d.acoustic); add('Internal cystic / necrotic area',d.necrosis);
+  add('Internal vascularity',d.internalVasc); add('Peripheral vascularity',d.peripheralVasc); add('Vascular pattern',d.vascPattern); add('Flow type',d.flowType); add('Vascular lesion suspicion',d.vascularLesion); add('Surrounding edema',d.surroundEdema); add('Surrounding hyperemia',d.surroundHyperemia); add('Bone cortex involvement',d.bone);
+}
+function buildMassReport(lines,divider){
+  updateMassSuggestions();
+  const d=massData(); const add=(k,v)=>addIf(lines,k,v);
+  lines.push('CLINICAL HISTORY AND RISK FACTORS');
+  add('Age',d.age?d.age+' years':''); add('Duration',d.duration); add('Growth pattern',d.growth); add('Pain/tenderness',d.pain); add('Trauma history',d.trauma); add('Bleeding tendency / medication',d.bleeding); add('Prior surgery / injection / foreign body',d.surgery); add('Infection signs',d.infection); add('History of malignancy',d.knownCancer); if(d.tumors.length)add('Known malignancy type',d.tumors.join(', '));
+  lines.push('', 'CLINICAL SITE BEFORE ULTRASOUND'); add('Region',d.region); add('Specific site',d.site); add('Additional location detail',d.siteText); add('Palpability / marker',d.palpable);
+  lines.push('', 'SONOGRAPHIC LOCALIZATION AND LESION CHARACTERIZATION'); add('Number of sonographic masses',d.massCount||'Single lesion');
+  for(let i=1;i<=d.count;i++)buildLesionReport(lines,i);
+  lines.push('', 'ULTRASOUND TECHNIQUE AND ADEQUACY'); add('Probe',d.probe); add('Probe other',d.probeOtherText); add('Image adequacy',d.adequacy); add('Scan planes',d.planes); add('Comparison',d.comparison); add('Dynamic assessment',d.dynamic); add('Doppler',d.dopplerTechnique);
+  lines.push('',divider,'IMPRESSION / DIFFERENTIAL / RECOMMENDATION');
+  if(d.confidence)lines.push('Diagnostic confidence: '+d.confidence);
+  if(d.manualDx)lines.push('Manual most likely diagnosis: '+d.manualDx);
+  lines.push(document.getElementById('massPreview').textContent);
+  lines.push('','─'.repeat(50));
+  lines.push('Examiner : 韓紹禮 MS-222');
+  return lines.join('\n');
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PEDIATRIC MUSCULAR TORTICOLLIS GUIDED WORKFLOW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderTorticollisWorkflow(){
+  const statsEl=document.getElementById('stats-bar');
+  const progEl=document.getElementById('prog-wrap');
+  const othersEl=document.getElementById('others-box');
+  statsEl.style.display='none'; progEl.style.display='none'; othersEl.style.display='none';
+  const content=document.getElementById('pg-content');
+  content.innerHTML=`
+  <div class="mass-note"><b>Pediatric torticollis guided workflow.</b> This module is not a tendon checklist. It guides infant torticollis assessment: history → physical phenotype → targeted SCM ultrasound → exclusion of non-SCM neck masses → CMT subtype and referral suggestions.</div>
+  ${massSection('1','Clinical history and triage','Before scanning',`
+    ${field('ptAgeM','Age','number','months')}
+    ${selectField('ptOnset','Onset / timing',opt(['At birth','First 2 weeks','2–4 weeks','1–3 months','After 3 months','Acute onset','Unknown']))}
+    ${selectField('ptCourse','Clinical course',opt(['Improving','Stable','Progressively worsening','Intermittent','New acute symptoms','Unknown']))}
+    ${selectField('ptPain','Pain / irritability',opt(['No pain / comfortable','Irritable with neck movement','Persistent pain','Unknown']))}
+    ${selectField('ptFever','Fever / infection signs',opt(['No','Fever','Local redness / warmth','Poor feeding / toxic appearance','Unknown']))}
+    ${selectField('ptTrauma','Birth / perinatal risk',opt(['None known','Breech presentation','Prolonged labor','Instrumental delivery','Large for gestational age','Oligohydramnios / uterine constraint','Shoulder dystocia / birth trauma','Unknown']))}
+    ${selectField('ptFamily','Family history / associated conditions',opt(['None known','Congenital muscular torticollis','Developmental dysplasia of the hip','Clubfoot / foot deformity','Congenital scoliosis / cervical spine anomaly','Neuromuscular disorder','Craniofacial / syndromic disorder','Multiple / other congenital musculoskeletal conditions','Unknown']))}
+    ${selectField('ptSide','Clinically affected side',opt(['Right','Left','Bilateral','Unclear']))}
+    ${selectField('ptHeadTilt','Head posture',opt(['Head tilt toward affected side with chin rotated opposite','Preferred head rotation only','Neutral at rest','Variable / inconsistent','Unknown']))}
+    ${selectField('ptMassPalp','Palpable SCM mass',opt(['No palpable mass','Firm mobile mass along SCM','Diffuse SCM tightness only','Uncertain']))}
+    ${selectField('ptNeuroOcular','Neurologic / ocular red flags',opt(['Absent','Abnormal eye alignment / suspected ocular torticollis','Abnormal neurologic exam','Developmental concern','Seizure / abnormal tone','Unknown']))}
+  `)}
+  ${massSection('2','Physical examination phenotype','Defines the clinical CMT subtype',`
+    ${selectField('ptPROMrot','Passive cervical rotation limitation',opt(['None','Mild limitation','Moderate limitation','Severe limitation','Not assessed']))}
+    ${selectField('ptPROMlat','Passive lateral flexion limitation',opt(['None','Mild limitation','Moderate limitation','Severe limitation','Not assessed']))}
+    ${selectField('ptSCMtight','SCM tightness on palpation',opt(['Absent','Mild','Moderate','Severe','Uncertain']))}
+    ${selectField('ptMFS','Muscle Function Scale / lateral head righting',opt(['Symmetric / normal','Mild asymmetry','Moderate asymmetry','Severe asymmetry','Not assessed']))}
+    ${selectField('ptPlagio','Plagiocephaly / craniofacial asymmetry',opt(['Absent','Mild','Moderate','Severe','Not assessed']))}
+    ${selectField('ptDDH','DDH / hip screen',opt(['Normal physical screen','Click / limited abduction / asymmetric folds','Hip ultrasound already done','Needs hip ultrasound referral','Not assessed']))}
+    ${selectField('ptBrachial','Associated birth-related findings',opt(['None','Brachial plexus concern','Clavicle fracture concern','Rib cage asymmetry','Foot deformity','Multiple findings','Not assessed']))}
+  `)}
+  ${massSection('3','Targeted SCM ultrasound','Scan affected and contralateral sides',`
+    <div class="mass-field full"><div class="mass-small"><b>Suggested scan:</b> high-frequency linear probe; transverse and longitudinal views along the entire SCM from mastoid to sternal/clavicular heads; compare with the contralateral SCM; apply gentle compression; use color/power Doppler only when needed.</div></div>
+    ${field('ptAffThick','Affected SCM thickness','number','mm, short axis at thickest point')}
+    ${field('ptConThick','Contralateral SCM thickness','number','mm, same level if possible')}
+    ${field('ptRatio','Thickness ratio Affected / Contralateral','text','auto-calculated if both thickness fields are entered')}
+    ${selectField('ptSCMpattern','SCM sonographic pattern',opt(['Normal symmetric SCM','Diffuse SCM thickening','Focal fusiform enlargement within SCM','Segmental thickening lower SCM','SCM atrophy / chronic fibrotic band','Indeterminate']))}
+    ${selectField('ptMassType','Mass-like lesion within SCM',opt(['Absent','Focal intramuscular SCM mass','Diffuse pseudotumor / fibromatosis colli pattern','Indeterminate']))}
+    ${selectField('ptEco','Echogenicity vs contralateral SCM',opt(['Similar to contralateral SCM','Hyperechoic / fibrotic','Hypoechoic','Heterogeneous','Mixed / indeterminate']))}
+    ${selectField('ptTexture','Internal texture',opt(['Homogeneous','Fine fibrotic striations','Heterogeneous','Cystic component','Necrotic / complex','Calcified foci','Indeterminate']))}
+    ${selectField('ptMargin','Margins / containment',opt(['Well-defined and contained within SCM','Ill-defined but contained within SCM','Irregular margin','Extension beyond SCM','Indeterminate']))}
+    ${selectField('ptCompress','Compressibility',opt(['Non-compressible / firm','Partially compressible','Compressible','Painful compression','Not assessed']))}
+    ${selectField('ptVasc','Doppler vascularity',opt(['Absent / no increased vascularity','Mild peripheral flow','Mild internal flow','Marked internal vascularity','Not assessed']))}
+    ${selectField('ptCalc','Calcification / shadowing',opt(['Absent','Small calcified focus','Coarse calcification / shadowing','Indeterminate']))}
+  `)}
+  ${massSection('4','Exclusion of non-SCM neck mass','Do not miss mimics',`
+    ${selectField('ptExtraSCM','Extrapolated / non-SCM lesion',opt(['No lesion outside SCM','Separate lymph node lesion','Cystic neck mass','Vascular lesion','Thyroid / midline lesion','Solid tumor-like lesion','Indeterminate']))}
+    ${selectField('ptLN','Cervical lymph nodes',opt(['Benign-appearing / reactive','Enlarged but benign morphology','Loss of hilum / round / suspicious','Not visualized','Not assessed']))}
+    ${selectField('ptAbscess','Abscess / infection pattern',opt(['Absent','Complex fluid collection','Peripheral hyperemia','Gas / dirty shadowing','Indeterminate']))}
+    ${selectField('ptVascularAnomaly','Vascular anomaly suspicion',opt(['No','Venous malformation / compressible venous spaces','High-flow AVM pattern','Pseudoaneurysm-like flow','Indeterminate']))}
+    ${selectField('ptBoneSpine','Bony / cervical spine concern',opt(['No sonographic concern','Clavicle deformity / fracture concern','Limited neck motion without SCM abnormality','Needs radiograph / CT / MRI correlation','Not assessed']))}
+  `)}
+  ${massSection('5','Technique and adequacy','Document after actual scan',`
+    ${multiCheckField('ptProbe','Probe(s) actually used',['High-frequency linear','Hockey-stick / small footprint linear','Curvilinear','Other'],'Select all probes used; infants often require high-frequency linear or small-footprint probes, with curvilinear added when depth/body habitus requires.')}
+    ${selectField('ptViews','Views obtained',opt(['Transverse + longitudinal on both SCMs','Affected side only','Contralateral comparison done','Cine with compression','Incomplete scan']))}
+    ${selectField('ptAdequacy','Image adequacy',opt(['Adequate','Limited by infant motion','Limited by crying / positioning','Limited by depth','Incomplete']))}
+    ${selectField('ptDopplerTech','Doppler technique',opt(['Not needed','Color Doppler','Power Doppler','Color + spectral Doppler']))}
+  `)}
+  ${massSection('6','Impression and recommendation','Auto-generated, editable',`
+    ${selectField('ptConfidence','Diagnostic confidence',opt(['Diagnostic','Probable','Indeterminate','Atypical / needs referral']))}
+    ${field('ptManualDx','Manual diagnosis override','text','optional')}
+    <div class="mass-panel"><h4>Auto red flags</h4><div class="mass-chiprow" id="ptFlagBox"><span class="mass-chip green">No red flag calculated yet</span></div></div>
+    <div class="mass-panel"><h4>Suggested classification</h4><div class="mass-chiprow" id="ptDxBox"><span class="mass-chip">Click Generate suggestions</span></div></div>
+    ${textArea('ptRecommendation','Recommendation / free text','Auto recommendation will be placed here; edit as needed.')}
+  `)}
+  <div class="btn-bar"><button class="btn mass-run" onclick="updateTorticollisSuggestions()">Generate suggestions</button><button class="btn" onclick="clearTorticollisForm()">Clear torticollis form</button></div>
+  <div class="mass-result"><h3>Preview: pediatric torticollis impression</h3><pre id="ptPreview">Complete the form and click Generate suggestions.</pre></div>
+  `;
+  content.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',updateTorticollisSuggestions));
+  ['ptAffThick','ptConThick'].forEach(id=>{const e=document.getElementById(id); if(e)e.addEventListener('input',()=>{updateTorticollisRatio();updateTorticollisSuggestions();});});
+  updateTorticollisRatio(); updateTorticollisSuggestions();
+}
+function updateTorticollisRatio(){
+  const a=parseFloat(val('ptAffThick')), c=parseFloat(val('ptConThick'));
+  const r=document.getElementById('ptRatio');
+  if(r && !isNaN(a) && !isNaN(c) && c>0) r.value=(a/c).toFixed(2);
+}
+function tortData(){
+  const ids=['ptAgeM','ptOnset','ptCourse','ptPain','ptFever','ptTrauma','ptFamily','ptSide','ptHeadTilt','ptMassPalp','ptNeuroOcular','ptPROMrot','ptPROMlat','ptSCMtight','ptMFS','ptPlagio','ptDDH','ptBrachial','ptAffThick','ptConThick','ptRatio','ptSCMpattern','ptMassType','ptEco','ptTexture','ptMargin','ptCompress','ptVasc','ptCalc','ptExtraSCM','ptLN','ptAbscess','ptVascularAnomaly','ptBoneSpine','ptProbe','ptProbeOtherText','ptViews','ptAdequacy','ptDopplerTech','ptConfidence','ptManualDx','ptRecommendation'];
+  const d={}; ids.forEach(id=>d[id]=val(id)); return d;
+}
+function updateTorticollisSuggestions(){
+  if(!document.getElementById('ptPreview'))return;
+  const d=tortData(); const flags=[]; const dx=[];
+  if(['Persistent pain','Irritable with neck movement'].includes(d.ptPain)) flags.push('pain/irritability');
+  if(d.ptFever && d.ptFever!=='No') flags.push('fever or infectious signs');
+  if(d.ptNeuroOcular && d.ptNeuroOcular!=='Absent') flags.push('neurologic/ocular concern');
+  if(d.ptOnset==='Acute onset' || d.ptOnset==='After 3 months') flags.push('atypical timing for uncomplicated infant CMT');
+  if(d.ptMargin==='Irregular margin' || d.ptMargin==='Extension beyond SCM') flags.push('irregular margin or extension beyond SCM');
+  if(d.ptVasc==='Marked internal vascularity') flags.push('marked internal vascularity');
+  if(d.ptExtraSCM && d.ptExtraSCM!=='No lesion outside SCM') flags.push('non-SCM neck mass pattern');
+  if(d.ptLN==='Loss of hilum / round / suspicious') flags.push('suspicious lymph node morphology');
+  if(d.ptAbscess && d.ptAbscess!=='Absent') flags.push('abscess/infection pattern');
+  if(d.ptVascularAnomaly && d.ptVascularAnomaly!=='No') flags.push('vascular anomaly pattern');
+  if(d.ptBoneSpine && d.ptBoneSpine.includes('Needs')) flags.push('cervical spine / bony concern');
+  if(d.ptDDH && d.ptDDH!=='Normal physical screen' && d.ptDDH!=='Hip ultrasound already done' && d.ptDDH!=='Not assessed') flags.push('DDH screen concern or pending hip ultrasound');
+  if(d.ptFamily && !['None known','Unknown'].includes(d.ptFamily)) flags.push('family history / associated congenital condition');
+
+  const massInSCM = ['Focal intramuscular SCM mass','Diffuse pseudotumor / fibromatosis colli pattern'].includes(d.ptMassType) || d.ptSCMpattern==='Focal fusiform enlargement within SCM';
+  const contained = ['Well-defined and contained within SCM','Ill-defined but contained within SCM'].includes(d.ptMargin);
+  const lowVasc = !d.ptVasc || d.ptVasc==='Absent / no increased vascularity' || d.ptVasc==='Not assessed';
+  const tight = ['Mild','Moderate','Severe'].includes(d.ptSCMtight) || ['Mild limitation','Moderate limitation','Severe limitation'].includes(d.ptPROMrot) || ['Mild limitation','Moderate limitation','Severe limitation'].includes(d.ptPROMlat);
+  const normalUS = d.ptSCMpattern==='Normal symmetric SCM' && d.ptMassType==='Absent';
+  if(massInSCM && contained && lowVasc && (!d.ptExtraSCM || d.ptExtraSCM==='No lesion outside SCM')) dx.push('SCM mass type CMT / fibromatosis colli pattern');
+  if(tight && !massInSCM) dx.push('Muscular CMT without discrete SCM mass');
+  if(normalUS && !tight) dx.push('Postural torticollis / positional preference');
+  if(d.ptExtraSCM && d.ptExtraSCM!=='No lesion outside SCM') dx.push('Alternative pediatric neck mass should be considered');
+  if(d.ptNeuroOcular && d.ptNeuroOcular!=='Absent') dx.push('Non-muscular torticollis: ocular/neurologic cause requires clinical referral');
+  if(d.ptBoneSpine && d.ptBoneSpine.includes('Needs')) dx.push('Non-muscular torticollis: cervical spine/bony cause requires correlation');
+  if(dx.length===0) dx.push('Indeterminate torticollis pattern — correlate clinically');
+
+  const flagBox=document.getElementById('ptFlagBox');
+  flagBox.innerHTML = flags.length ? flags.map(f=>`<span class="mass-chip red">${f}</span>`).join('') : '<span class="mass-chip green">No major red flag based on current entries</span>';
+  const dxBox=document.getElementById('ptDxBox');
+  dxBox.innerHTML = dx.map(x=>`<span class="mass-chip">${x}</span>`).join('');
+  const rec=torticollisRecommendation(d,flags,dx);
+  const recEl=document.getElementById('ptRecommendation'); if(recEl && !recEl.dataset.edited){recEl.value=rec;}
+  if(recEl) recEl.addEventListener('input',()=>recEl.dataset.edited='1',{once:true});
+  document.getElementById('ptPreview').textContent=torticollisImpressionText(d,flags,dx,recEl?recEl.value:rec);
+}
+function torticollisRecommendation(d,flags,dx){
+  if(flags.some(f=>['fever or infectious signs','abscess/infection pattern'].includes(f))) return 'Clinical infection work-up is recommended. Consider pediatric / ENT referral and further imaging if abscess or deep neck infection is suspected.';
+  if(flags.some(f=>f.includes('neurologic')||f.includes('ocular'))) return 'Refer for pediatric neurologic and/or ophthalmologic evaluation. Do not attribute torticollis solely to SCM abnormality until non-muscular causes are excluded.';
+  if(flags.some(f=>f.includes('irregular')||f.includes('non-SCM')||f.includes('vascular')||f.includes('lymph'))) return 'Atypical neck mass features are present. Recommend pediatric / ENT / radiology referral; consider formal neck ultrasound, MRI/CT correlation, or laboratory evaluation based on clinical context.';
+  let rec='Findings are compatible with a congenital muscular torticollis spectrum if clinical presentation is concordant. Recommend early referral to pediatric rehabilitation / physical therapy for caregiver education, gentle stretching, positioning, tummy-time/play-based active movement, and follow-up of cervical range of motion.';
+  if(d.ptDDH==='Needs hip ultrasound referral' || d.ptDDH==='Click / limited abduction / asymmetric folds' || d.ptFamily==='Developmental dysplasia of the hip') rec+=' Screen for developmental dysplasia of the hip or arrange hip ultrasound as clinically indicated.';
+  if(['Congenital scoliosis / cervical spine anomaly','Neuromuscular disorder','Craniofacial / syndromic disorder','Multiple / other congenital musculoskeletal conditions'].includes(d.ptFamily)) rec+=' Family history suggests a broader musculoskeletal, neurologic, or syndromic context; consider pediatric orthopedic, neurologic, or genetic/craniofacial referral based on clinical findings.';
+  if(['Mild','Moderate','Severe'].includes(d.ptPlagio)) rec+=' Monitor plagiocephaly / craniofacial asymmetry and consider helmet or craniofacial referral if persistent or severe.';
+  return rec;
+}
+function torticollisImpressionText(d,flags,dx,rec){
+  const lines=[];
+  if(d.ptManualDx) lines.push('Most likely diagnosis: '+d.ptManualDx);
+  else lines.push('Suggested classification: '+dx.join('; '));
+  if(flags.length) lines.push('Red flags / cautions: '+flags.join('; '));
+  else lines.push('Red flags / cautions: none calculated from current entries.');
+  const ratio=d.ptRatio?` Thickness ratio affected/contralateral = ${d.ptRatio}.`:'';
+  const thick=(d.ptAffThick||d.ptConThick)?` SCM thickness: affected ${d.ptAffThick||'?'} mm, contralateral ${d.ptConThick||'?'} mm.${ratio}`:'';
+  if(thick) lines.push(thick);
+  const scm=[d.ptSCMpattern,d.ptMassType,d.ptEco,d.ptTexture,d.ptMargin,d.ptVasc].filter(Boolean).join('; ');
+  if(scm) lines.push('SCM ultrasound summary: '+scm+'.');
+  if(rec) lines.push('Recommendation: '+rec);
+  return lines.join('\n');
+}
+function clearTorticollisForm(){
+  document.querySelectorAll('#pg-content input,#pg-content select,#pg-content textarea').forEach(el=>{ if(el.type==='checkbox')el.checked=false; else el.value=''; delete el.dataset.edited; });
+  updateTorticollisSuggestions();
+}
+function buildTorticollisReport(lines,divider){
+  updateTorticollisSuggestions();
+  const d=tortData(); const add=(k,v)=>addIf(lines,k,v);
+  lines.push('CLINICAL HISTORY AND TRIAGE');
+  add('Age',d.ptAgeM?d.ptAgeM+' months':''); add('Onset / timing',d.ptOnset); add('Course',d.ptCourse); add('Pain / irritability',d.ptPain); add('Fever / infection signs',d.ptFever); add('Birth / perinatal risk',d.ptTrauma); add('Family history / associated conditions',d.ptFamily); add('Clinically affected side',d.ptSide); add('Head posture',d.ptHeadTilt); add('Palpable SCM mass',d.ptMassPalp); add('Neurologic / ocular red flags',d.ptNeuroOcular);
+  lines.push('', 'PHYSICAL EXAMINATION PHENOTYPE');
+  add('Passive cervical rotation limitation',d.ptPROMrot); add('Passive lateral flexion limitation',d.ptPROMlat); add('SCM tightness',d.ptSCMtight); add('Muscle Function Scale / lateral head righting',d.ptMFS); add('Plagiocephaly / craniofacial asymmetry',d.ptPlagio); add('DDH / hip screen',d.ptDDH); add('Associated birth-related findings',d.ptBrachial);
+  lines.push('', 'TARGETED SCM ULTRASOUND');
+  add('Affected SCM thickness',d.ptAffThick?d.ptAffThick+' mm':''); add('Contralateral SCM thickness',d.ptConThick?d.ptConThick+' mm':''); add('Thickness ratio',d.ptRatio); add('SCM pattern',d.ptSCMpattern); add('Mass-like lesion within SCM',d.ptMassType); add('Echogenicity',d.ptEco); add('Internal texture',d.ptTexture); add('Margins / containment',d.ptMargin); add('Compressibility',d.ptCompress); add('Doppler vascularity',d.ptVasc); add('Calcification / shadowing',d.ptCalc);
+  lines.push('', 'EXCLUSION OF NON-SCM NECK MASS');
+  add('Extrapolated / non-SCM lesion',d.ptExtraSCM); add('Cervical lymph nodes',d.ptLN); add('Abscess / infection pattern',d.ptAbscess); add('Vascular anomaly suspicion',d.ptVascularAnomaly); add('Bony / cervical spine concern',d.ptBoneSpine);
+  lines.push('', 'TECHNIQUE AND ADEQUACY');
+  add('Probe',d.ptProbe); add('Probe other',d.ptProbeOtherText); add('Views obtained',d.ptViews); add('Image adequacy',d.ptAdequacy); add('Doppler technique',d.ptDopplerTech);
+  lines.push('',divider,'IMPRESSION / RECOMMENDATION');
+  if(d.ptConfidence)lines.push('Diagnostic confidence: '+d.ptConfidence);
+  lines.push(document.getElementById('ptPreview').textContent);
+  lines.push('','─'.repeat(50)); lines.push('Examiner : 韓紹禮 MS-222');
+  return lines.join('\n');
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════════
+// PEDIATRIC HIP / DDH GUIDED WORKFLOW
+// ══════════════════════════════════════════════════════════════════════════════
+function renderDDHWorkflow(){
+  const statsEl=document.getElementById('stats-bar');
+  const progEl=document.getElementById('prog-wrap');
+  const othersEl=document.getElementById('others-box');
+  statsEl.style.display='none'; progEl.style.display='none'; othersEl.style.display='none';
+  const content=document.getElementById('pg-content');
+  content.innerHTML=`
+  <div class="mass-note"><b>Pediatric Hip / DDH guided workflow.</b> This module is not a tendon checklist. It guides infant hip ultrasound from clinical risk factors → Graf standard-plane adequacy → α/β measurement → Graf classification → dynamic stability → recommendation.</div>
+  <div class="ddh-pagetabs" style="display:flex;gap:8px;margin-bottom:12px">
+    <button type="button" class="btn ddh-pgtab" id="ddhPageTab1" onclick="showDDHPage(1,true)">1 · History &amp; Plane Assessment</button>
+    <button type="button" class="btn ddh-pgtab" id="ddhPageTab2" onclick="showDDHPage(2,true)">2 · Measurements, Stability &amp; Impression</button>
+  </div>
+  <div id="ddhPageA">
+  ${massSection('1','Clinical indication and DDH risk factors','Before scanning',`
+    ${field('ddhAgeW','Age at examination','number','weeks')}
+    ${field('ddhGA','Corrected gestational age','text','optional')}
+    ${selectField('ddhSex','Sex',opt(['Female','Male','Other / not specified']))}
+    ${selectField('ddhIndication','Indication',opt(['Screening due to risk factor','Abnormal physical exam','Follow-up after prior abnormal US','Pavlik harness follow-up','Associated CMT / fibromatosis colli','Other']))}
+    ${selectField('ddhBreech','Breech presentation',opt(['No','Yes','Unknown']))}
+    ${selectField('ddhFamily','Family history of DDH',opt(['No','Yes - first degree relative','Yes - other relative','Unknown']))}
+    ${selectField('ddhCMT','Associated congenital muscular torticollis',opt(['No','Yes - right sided','Yes - left sided','Yes - bilateral','Suspected - right sided','Suspected - left sided','Suspected - bilateral','Unknown']))}
+    ${multiCheckField('ddhPackaging','Packaging / perinatal risk',['None known','Oligohydramnios / uterine constraint','First-born','Large for gestational age','Foot deformity / metatarsus adductus'],'Select all that apply — packaging-related risk factors frequently co-occur.')}
+    ${multiCheckField('ddhInspection','General inspection (bilateral comparison)',['Normal / symmetric','Asymmetric thigh or gluteal folds','Leg length discrepancy (Galeazzi sign)','Restricted or asymmetric limb posture','Not documented'],'These findings are inherently comparative between sides and are recorded once, not per hip.')}
+    <div class="mass-field full" id="ddhInspectionNoteBox" style="display:none">${field('ddhInspectionNote','General inspection note','text','e.g. verbal history only, referral lacked exam detail')}</div>
+    ${multiCheckField('ddhExamR','Right hip special test / provocative maneuver',['Not performed','Normal / negative','Positive Ortolani','Positive Barlow','Hip click only (non-specific)','Limited abduction','Other','Not documented'],'Select all findings present — more than one positive sign may coexist on the same hip.',['Normal / negative'])}
+    <div class="mass-field full" id="ddhExamRNoteBox" style="display:none">${field('ddhExamRNote','Right hip exam note','text','e.g. verbal history only, referral lacked exam detail')}</div>
+    ${multiCheckField('ddhExamL','Left hip special test / provocative maneuver',['Not performed','Normal / negative','Positive Ortolani','Positive Barlow','Hip click only (non-specific)','Limited abduction','Other','Not documented'],'Select all findings present — more than one positive sign may coexist on the same hip.',['Normal / negative'])}
+    <div class="mass-field full" id="ddhExamLNoteBox" style="display:none">${field('ddhExamLNote','Left hip exam note','text','e.g. verbal history only, referral lacked exam detail')}</div>
+    <div class="mass-small">"Not documented" means the exam finding was not recorded or available to the sonographer (e.g. referral lacked exam detail) — distinct from a normal/negative exam that was actually performed.</div>
+  `)}
+  ${massSection('2','Graf coronal standard-plane adequacy','Assessed independently for each hip',`
+    <div class="mass-field full" style="margin-top:2px"><label style="font-size:12px;letter-spacing:.04em;color:#1D9E75;font-weight:800;text-transform:uppercase;border-bottom:2px solid #1D9E75;padding-bottom:4px;display:inline-block">Right hip</label></div>
+    ${selectField('ddhIliumR','Right ilium lateral wall',opt(['Straight and adequate','Curved / oblique - inadequate','Partially seen','Not assessable']))}
+    ${selectField('ddhLowerLimbR','Right lower limb / bony acetabular roof',opt(['Clearly visible','Blunted / shallow','Poorly visualized','Not assessable']))}
+    ${selectField('ddhLabrumR','Right labrum / cartilaginous roof',opt(['Clearly visible','Everted / abnormal','Poorly visualized','Not assessable']))}
+    ${selectField('ddhIschiumR','Right ischium / posterior wall',opt(['Visible','Poorly visible','Not visible']))}
+    ${selectField('ddhCoverageR','Right femoral head centering in coronal view',opt(['Centered','Mild lateralization','Subluxated','Dislocated','Not assessable']))}
+    ${selectField('ddhPlaneAdequacyR','Right overall Graf plane adequacy',opt(['Adequate for α/β measurement','Borderline - repeat scan recommended','Inadequate - do not classify','Not assessed']))}
+    <div class="mass-alert" id="ddhPlaneAlertR"></div>
+    <div class="mass-field full" style="margin-top:8px"><label style="font-size:12px;letter-spacing:.04em;color:#1D9E75;font-weight:800;text-transform:uppercase;border-bottom:2px solid #1D9E75;padding-bottom:4px;display:inline-block">Left hip</label></div>
+    ${selectField('ddhIliumL','Left ilium lateral wall',opt(['Straight and adequate','Curved / oblique - inadequate','Partially seen','Not assessable']))}
+    ${selectField('ddhLowerLimbL','Left lower limb / bony acetabular roof',opt(['Clearly visible','Blunted / shallow','Poorly visualized','Not assessable']))}
+    ${selectField('ddhLabrumL','Left labrum / cartilaginous roof',opt(['Clearly visible','Everted / abnormal','Poorly visualized','Not assessable']))}
+    ${selectField('ddhIschiumL','Left ischium / posterior wall',opt(['Visible','Poorly visible','Not visible']))}
+    ${selectField('ddhCoverageL','Left femoral head centering in coronal view',opt(['Centered','Mild lateralization','Subluxated','Dislocated','Not assessable']))}
+    ${selectField('ddhPlaneAdequacyL','Left overall Graf plane adequacy',opt(['Adequate for α/β measurement','Borderline - repeat scan recommended','Inadequate - do not classify','Not assessed']))}
+    <div class="mass-alert" id="ddhPlaneAlertL"></div>
+  `)}
+  <div style="display:flex;justify-content:flex-end;margin:10px 0"><button type="button" class="btn mass-run" onclick="showDDHPage(2,true)">Next page: Measurements, Stability &amp; Impression →</button></div>
+  </div>
+  <div id="ddhPageB" style="display:none">
+  <div style="display:flex;justify-content:flex-start;margin-bottom:10px"><button type="button" class="btn" onclick="showDDHPage(1,true)">← Back to History &amp; Plane Assessment</button></div>
+  ${massSection('3','Quantitative Graf measurements and classification','Each hip documented independently',`
+    <div class="mass-field full"><div class="mass-small"><b>Rule:</b> α/β angles should only be interpreted when the Graf standard plane is adequate. A curved iliac wall or missing landmarks invalidates classification.</div></div>
+    ${field('ddhRAlpha','Right α angle','number','degrees')}
+    ${field('ddhRBeta','Right β angle','number','degrees')}
+    ${autoField('ddhRGraf','Right Graf type','Auto-calculated from α/β angle and age')}
+    ${autoField('ddhRImpression','Right morphology','Auto-calculated; not manually selectable')}
+    ${field('ddhLAlpha','Left α angle','number','degrees')}
+    ${field('ddhLBeta','Left β angle','number','degrees')}
+    ${autoField('ddhLGraf','Left Graf type','Auto-calculated from α/β angle and age')}
+    ${autoField('ddhLImpression','Left morphology','Auto-calculated; not manually selectable')}
+  `)}
+  ${massSection('4','Transverse flexion view and dynamic stability','Not a tendon injury menu',`
+    ${selectField('ddhRRest','Right femoral head at rest',opt(['Centered','Subluxated','Dislocated','Not assessed']))}
+    ${selectField('ddhRStress','Right dynamic stress result',opt(['Stable','Subluxatable','Dislocatable','Dislocated but reducible','Irreducible dislocation','Stress not performed']))}
+    ${selectField('ddhLRest','Left femoral head at rest',opt(['Centered','Subluxated','Dislocated','Not assessed']))}
+    ${selectField('ddhLStress','Left dynamic stress result',opt(['Stable','Subluxatable','Dislocatable','Dislocated but reducible','Irreducible dislocation','Stress not performed']))}
+    ${selectField('ddhStressNote','Stress maneuver caution',opt(['Routine gentle stress performed','Stress omitted due to Pavlik harness / treatment','Stress omitted due to pain / clinical caution','Stress not indicated','Unknown']))}
+  `)}
+  ${massSection('5','Side and image acquisition plan','Document what was actually examined',`
+    ${selectField('ddhSideMode','Examined hips',opt(['Bilateral','Right only','Left only']))}
+    <div class="mass-field full"><label>Position technique</label><div class="mass-checkboxes" style="grid-template-columns:1fr"><label><input type="checkbox" id="ddhPosSameSide" checked>Same position for both hips (uncheck to record separately per side)</label></div></div>
+    <div id="ddhPositionSharedBox" style="grid-column:1/-1">${multiCheckField('ddhPosition','Position',['Lateral decubitus','Supine coronal technique','Other'],'Select all that apply — the same hip may be examined in more than one position during the study.')}</div>
+    <div id="ddhPositionSideBox" style="display:none;grid-column:1/-1">
+      ${multiCheckField('ddhPositionR','Right hip position',['Lateral decubitus','Supine coronal technique','Other'])}
+      ${multiCheckField('ddhPositionL','Left hip position',['Lateral decubitus','Supine coronal technique','Other'])}
+    </div>
+    ${multiCheckField('ddhProbe','Probe(s)',['High-frequency linear','Hockey-stick / small footprint linear','Curvilinear due to body habitus','Other'],'Multiple probes may be selected. For example, linear for standard Graf views and curvilinear when depth or body habitus limits visualization.')}
+    ${selectField('ddhViews','Views obtained',opt(['Coronal neutral + transverse flexion','Coronal neutral only','Transverse flexion only','Coronal stress views added','Follow-up harness position only']))}
+    ${selectField('ddhHarness','Pavlik harness / brace',opt(['No','Yes - in situ','Removed for examination','Unknown']))}
+  `)}
+  ${massSection('6','Impression and recommendation','Generated from measurements + stability',`
+    ${selectField('ddhConfidence','Diagnostic confidence',opt(['Diagnostic','Probable','Limited by inadequate standard plane','Indeterminate','Follow-up comparison only']))}
+    ${field('ddhManualDx','Manual diagnosis / comment','text','optional')}
+    ${textArea('ddhRecommendation','Recommendation','auto-generated; editable')}
+    <div class="mass-panel"><h4>Automated DDH cautions / red flags</h4><div class="mass-chiprow" id="ddhFlagBox"></div></div>
+    <div class="mass-result"><h3>Generated impression preview</h3><pre id="ddhPreview"></pre></div>
+    <button class="btn mass-run" onclick="updateDDHSuggestions()">Update impression</button>
+    <button class="btn" onclick="clearDDHForm()">Clear DDH form</button>
+  `)}
+  <div style="display:flex;justify-content:flex-start;margin:10px 0"><button type="button" class="btn" onclick="showDDHPage(1,true)">← Back to History &amp; Plane Assessment</button></div>
+  </div>
+  `;
+  showDDHPage(1);
+  document.querySelectorAll('#pg-content input,#pg-content select,#pg-content textarea').forEach(el=>{
+    el.addEventListener('input',updateDDHSuggestions);
+    el.addEventListener('change',updateDDHSuggestions);
+  });
+  ['ddhRAlpha','ddhRBeta','ddhLAlpha','ddhLBeta','ddhAgeW'].forEach(id=>{
+    const e=document.getElementById(id); if(e)e.addEventListener('input',autoGrafAll);
+  });
+  ['ddhIliumR','ddhLowerLimbR','ddhLabrumR','ddhIschiumR','ddhPlaneAdequacyR','ddhIliumL','ddhLowerLimbL','ddhLabrumL','ddhIschiumL','ddhPlaneAdequacyL'].forEach(id=>{
+    const e=document.getElementById(id); if(e)e.addEventListener('change',updateDDHPlaneLogic);
+  });
+  const ddhCMTEl=document.getElementById('ddhCMT'); if(ddhCMTEl)ddhCMTEl.addEventListener('change',updateDDHPackagingAvailability);
+  const posSameEl=document.getElementById('ddhPosSameSide'); if(posSameEl)posSameEl.addEventListener('change',updateDDHPositionMode);
+  ['ddhExamR','ddhExamL'].forEach(id=>{
+    document.querySelectorAll(`input.multi-check[data-field="${id}"]`).forEach(cb=>{
+      cb.addEventListener('change',()=>updateDDHExamNoteVisibility(id));
+    });
+  });
+  document.querySelectorAll('input.multi-check[data-field="ddhInspection"]').forEach(cb=>{
+    cb.addEventListener('change',updateDDHInspectionNoteVisibility);
+  });
+  updateDDHPlaneLogic(); autoGrafAll(); updateDDHSuggestions(); updateDDHPackagingAvailability();
+  updateDDHExamNoteVisibility('ddhExamR'); updateDDHExamNoteVisibility('ddhExamL'); updateDDHInspectionNoteVisibility(); updateDDHPositionMode();
+}
+function showDDHPage(n,scroll){
+  const a=document.getElementById('ddhPageA'), b=document.getElementById('ddhPageB');
+  const t1=document.getElementById('ddhPageTab1'), t2=document.getElementById('ddhPageTab2');
+  if(a)a.style.display=(n===1)?'block':'none';
+  if(b)b.style.display=(n===2)?'block':'none';
+  if(t1)t1.classList.toggle('active',n===1);
+  if(t2)t2.classList.toggle('active',n===2);
+  if(scroll){ const content=document.getElementById('pg-content'); if(content)content.scrollIntoView({behavior:'smooth',block:'start'}); }
+}
+function updateDDHPositionMode(){
+  const el=document.getElementById('ddhPosSameSide'); const same=el?el.checked:true;
+  const shared=document.getElementById('ddhPositionSharedBox'); const side=document.getElementById('ddhPositionSideBox');
+  if(shared)shared.style.display=same?'block':'none';
+  if(side)side.style.display=same?'none':'block';
+}
+function updateDDHInspectionNoteVisibility(){
+  const box=document.getElementById('ddhInspectionNoteBox'); if(!box)return;
+  const show=val('ddhInspection').split(' + ').includes('Not documented');
+  box.style.display=show?'block':'none';
+  if(!show){ const n=document.getElementById('ddhInspectionNote'); if(n)n.value=''; }
+}
+function updateDDHExamNoteVisibility(id){
+  const box=document.getElementById(id+'Note'+'Box'); if(!box)return;
+  const show=val(id).split(' + ').includes('Not documented');
+  box.style.display=show?'block':'none';
+  if(!show){ const n=document.getElementById(id+'Note'); if(n)n.value=''; }
+}
+function updateDDHPackagingAvailability(){
+  const cmt=val('ddhCMT');
+  const disable=(cmt==='No'||cmt==='Unknown');
+  document.querySelectorAll('input.multi-check[data-field="ddhPackaging"]').forEach(cb=>{
+    cb.disabled=disable;
+    if(disable)cb.checked=false;
+    const lbl=cb.closest('label'); if(lbl)lbl.classList.toggle('cb-disabled',disable);
+  });
+}
+function ddhData(){
+  const ids=['ddhAgeW','ddhGA','ddhSex','ddhIndication','ddhBreech','ddhFamily','ddhCMT','ddhPackaging','ddhInspection','ddhInspectionNote','ddhExamR','ddhExamROtherText','ddhExamRNote','ddhExamL','ddhExamLOtherText','ddhExamLNote','ddhSideMode','ddhPosition','ddhPositionOtherText','ddhPositionR','ddhPositionROtherText','ddhPositionL','ddhPositionLOtherText','ddhProbe','ddhProbeOtherText','ddhViews','ddhHarness','ddhIliumR','ddhLowerLimbR','ddhLabrumR','ddhIschiumR','ddhCoverageR','ddhPlaneAdequacyR','ddhIliumL','ddhLowerLimbL','ddhLabrumL','ddhIschiumL','ddhCoverageL','ddhPlaneAdequacyL','ddhRAlpha','ddhRBeta','ddhRGraf','ddhRImpression','ddhLAlpha','ddhLBeta','ddhLGraf','ddhLImpression','ddhRRest','ddhRStress','ddhLRest','ddhLStress','ddhStressNote','ddhConfidence','ddhManualDx','ddhRecommendation'];
+  const d={}; ids.forEach(id=>d[id]=val(id)); return d;
+}
+function isDDHPlaneAdequateSide(side){
+  return val('ddhPlaneAdequacy'+side)==='Adequate for α/β measurement' && val('ddhIlium'+side)==='Straight and adequate' && val('ddhLowerLimb'+side)==='Clearly visible' && val('ddhLabrum'+side)==='Clearly visible';
+}
+function isDDHPlaneAdequate(){
+  return isDDHPlaneAdequateSide('R') && isDDHPlaneAdequateSide('L');
+}
+function setAutoStatus(id,status){
+  const e=document.getElementById(id); if(!e)return;
+  e.classList.remove('good','warn','bad');
+  if(status)e.classList.add(status);
+}
+function updateDDHPlaneLogic(){
+  ['R','L'].forEach(side=>{
+    const adequate=isDDHPlaneAdequateSide(side);
+    const alert=document.getElementById('ddhPlaneAlert'+side);
+    if(alert){
+      if(adequate){alert.style.display='none'; alert.textContent='';}
+      else{alert.style.display='block'; alert.textContent=`${side==='R'?'Right':'Left'} Graf plane is not fully adequate. Repeat scanning is recommended before interpreting α/β angles or assigning Graf type.`;}
+    }
+    [`ddh${side}Alpha`,`ddh${side}Beta`].forEach(id=>{
+      const e=document.getElementById(id); if(e){e.disabled=!adequate; if(!adequate) e.value='';}
+    });
+    if(!adequate){
+      const g=document.getElementById(`ddh${side}Graf`), m=document.getElementById(`ddh${side}Impression`);
+      if(g){g.value='Unclassifiable'; setAutoStatus(g,'warn');}
+      if(m){m.value='Unclassifiable due to inadequate Graf standard plane'; setAutoStatus(m,'warn');}
+    }
+  });
+  autoGrafAll();
+}
+function autoGrafType(alpha, beta, ageW){
+  const a=parseFloat(alpha), b=parseFloat(beta), age=parseFloat(ageW);
+  if(isNaN(a)) return '';
+  if(a>=60) return 'I';
+  if(a>=50 && a<60){
+    if(!isNaN(age) && age<=12) return 'IIa';
+    return 'IIb';
+  }
+  if(a>=43 && a<50){
+    if(!isNaN(b) && b>=77) return 'D / IId';
+    return 'IIc';
+  }
+  if(a<43) return 'III/IV';
+  return '';
+}
+function grafMorph(type){
+  if(type==='I') return 'Normal mature hip';
+  if(type==='IIa') return 'Physiologically immature';
+  if(type==='IIb') return 'Delayed ossification / dysplasia';
+  if(type==='IIc' || type==='D / IId') return 'Critical / decentering hip';
+  if(type==='III/IV' || type==='III' || type==='IV') return 'Dislocated hip';
+  return '';
+}
+function grafStatus(type){
+  if(type==='I') return 'good';
+  if(type==='IIa') return 'warn';
+  if(['IIb','IIc','D / IId','III/IV','III','IV'].includes(type)) return 'bad';
+  return '';
+}
+function autoGrafAll(){
+  const age=val('ddhAgeW');
+  [['R','ddhRAlpha','ddhRBeta','ddhRGraf','ddhRImpression'],['L','ddhLAlpha','ddhLBeta','ddhLGraf','ddhLImpression']].forEach(([side,aId,bId,gId,mId])=>{
+    const g=document.getElementById(gId), m=document.getElementById(mId);
+    if(!isDDHPlaneAdequateSide(side)){
+      if(g){g.value='Unclassifiable'; setAutoStatus(g,'warn');}
+      if(m){m.value='Unclassifiable due to inadequate Graf standard plane'; setAutoStatus(m,'warn');}
+      return;
+    }
+    const rt=autoGrafType(val(aId),val(bId),age);
+    if(!rt){
+      if(g){g.value='Auto / pending measurement'; setAutoStatus(g,'warn');}
+      if(m){m.value='Pending valid α/β measurement'; setAutoStatus(m,'warn');}
+    }else{
+      if(g){g.value=rt; setAutoStatus(g,grafStatus(rt));}
+      if(m){m.value=grafMorph(rt); setAutoStatus(m,grafStatus(rt));}
+    }
+  });
+  updateDDHSuggestions();
+}
+function ddhFlagsAndSummary(d){
+  const flags=[];
+  if(!isDDHPlaneAdequateSide('R')) flags.push('inadequate / borderline right Graf standard plane');
+  if(!isDDHPlaneAdequateSide('L')) flags.push('inadequate / borderline left Graf standard plane');
+  if(d.ddhBreech==='Yes') flags.push('breech presentation');
+  if(d.ddhFamily && d.ddhFamily.startsWith('Yes')) flags.push('family history of DDH');
+  if(d.ddhCMT && (d.ddhCMT.startsWith('Yes') || d.ddhCMT.startsWith('Suspected'))) flags.push('associated CMT / fibromatosis colli');
+  if(d.ddhPackaging && d.ddhPackaging!=='None known') flags.push('packaging / perinatal risk');
+  if((d.ddhExamR && !['Not performed','Normal / negative','Not documented'].includes(d.ddhExamR)) || (d.ddhExamL && !['Not performed','Normal / negative','Not documented'].includes(d.ddhExamL))) flags.push('abnormal hip physical exam');
+  if(d.ddhInspection && !['Normal / symmetric','Not documented'].includes(d.ddhInspection)) flags.push('abnormal general hip inspection');
+  if(['IIb','IIc','D / IId','III','IV','III/IV'].includes(d.ddhRGraf)) flags.push('right abnormal Graf classification');
+  if(['IIb','IIc','D / IId','III','IV','III/IV'].includes(d.ddhLGraf)) flags.push('left abnormal Graf classification');
+  if(['Subluxatable','Dislocatable','Dislocated but reducible','Irreducible dislocation'].includes(d.ddhRStress)) flags.push('right instability on dynamic assessment');
+  if(['Subluxatable','Dislocatable','Dislocated but reducible','Irreducible dislocation'].includes(d.ddhLStress)) flags.push('left instability on dynamic assessment');
+  if(['Subluxated','Dislocated'].includes(d.ddhRRest)) flags.push('right femoral head not centered at rest');
+  if(['Subluxated','Dislocated'].includes(d.ddhLRest)) flags.push('left femoral head not centered at rest');
+  return flags;
+}
+function updateDDHSuggestions(){
+  if(!document.getElementById('ddhPreview'))return;
+  const d=ddhData(); const flags=ddhFlagsAndSummary(d);
+  const box=document.getElementById('ddhFlagBox');
+  if(box) box.innerHTML=flags.length?flags.map(f=>`<span class="mass-chip red">${f}</span>`).join(''):'<span class="mass-chip green">No major DDH red flag based on current entries</span>';
+  const rec=ddhRecommendation(d,flags);
+  const recEl=document.getElementById('ddhRecommendation'); if(recEl && !recEl.dataset.edited){recEl.value=rec;}
+  if(recEl) recEl.addEventListener('input',()=>recEl.dataset.edited='1',{once:true});
+  const pre=document.getElementById('ddhPreview'); if(pre) pre.textContent=ddhImpressionText(d,flags,recEl?recEl.value:rec);
+}
+function ddhRecommendation(d,flags){
+  if(flags.some(f=>f.includes('borderline right Graf') || f.includes('borderline left Graf'))) return 'Repeat hip ultrasound with a valid Graf standard plane before assigning definitive Graf classification. Do not base clinical decisions on invalid angle measurements.';
+  if(flags.some(f=>f.includes('instability')||f.includes('not centered')||f.includes('abnormal Graf'))) return 'Abnormal or unstable hip ultrasound findings. Recommend pediatric orthopedic referral and follow-up imaging/management according to institutional DDH protocol. Avoid forceful stress testing if the hip is under treatment or clinically unstable.';
+  if(d.ddhRGraf==='IIa' || d.ddhLGraf==='IIa') return 'Physiologically immature hip pattern may be age-appropriate if age is ≤12 weeks. Recommend follow-up hip ultrasound according to local DDH protocol, especially if risk factors are present.';
+  if(flags.length) return 'No sonographic dysplasia is calculated from current entries, but clinical risk factors are present. Follow local DDH screening and follow-up protocol.';
+  return 'Findings are compatible with sonographically normal/stable hips if both hips were adequately visualized and dynamic assessment is stable. Routine clinical follow-up is suggested.';
+}
+function ddhHipLine(side,alpha,beta,graf,impr,rest,stress){
+  const parts=[];
+  if(alpha)parts.push(`α=${alpha}°`); if(beta)parts.push(`β=${beta}°`); if(graf)parts.push(`Graf ${graf}`); if(impr)parts.push(impr); if(rest)parts.push(`rest: ${rest}`); if(stress)parts.push(`dynamic: ${stress}`);
+  return parts.length?`${side}: ${parts.join(', ')}.`:'';
+}
+function ddhImpressionText(d,flags,rec){
+  const lines=[];
+  if(d.ddhManualDx) lines.push('Manual diagnosis/comment: '+d.ddhManualDx);
+  const r=ddhHipLine('Right hip',d.ddhRAlpha,d.ddhRBeta,d.ddhRGraf,d.ddhRImpression,d.ddhRRest,d.ddhRStress);
+  const l=ddhHipLine('Left hip',d.ddhLAlpha,d.ddhLBeta,d.ddhLGraf,d.ddhLImpression,d.ddhLRest,d.ddhLStress);
+  if(r)lines.push(r); if(l)lines.push(l);
+  if(!r && !l) lines.push('No quantitative hip classification entered yet.');
+  if(flags.length) lines.push('Cautions / risk factors: '+flags.join('; ')+'.');
+  else lines.push('Cautions / risk factors: none calculated from current entries.');
+  if(rec) lines.push('Recommendation: '+rec);
+  return lines.join('\n');
+}
+function clearDDHForm(){
+  document.querySelectorAll('#pg-content input,#pg-content select,#pg-content textarea').forEach(el=>{ if(el.type==='checkbox')el.checked=false; else el.value=''; delete el.dataset.edited; el.disabled=false; });
+  const ps=document.getElementById('ddhPosSameSide'); if(ps)ps.checked=true;
+  ['ddhExamR','ddhExamL'].forEach(id=>{
+    const cb=document.querySelector(`input.multi-check[data-field="${id}"][value="Normal / negative"]`); if(cb)cb.checked=true;
+  });
+  document.querySelectorAll('input.multi-check[value="Other"]').forEach(cb=>{
+    const box=document.getElementById(cb.dataset.field+'OtherBox'); if(box)box.style.display='none';
+  });
+  updateDDHPlaneLogic(); updateDDHSuggestions(); updateDDHPackagingAvailability();
+  updateDDHExamNoteVisibility('ddhExamR'); updateDDHExamNoteVisibility('ddhExamL'); updateDDHInspectionNoteVisibility(); updateDDHPositionMode();
+}
+function buildDDHReport(lines,divider){
+  updateDDHSuggestions();
+  const d=ddhData(); const add=(k,v)=>addIf(lines,k,v);
+  lines.push('CLINICAL INDICATION AND RISK FACTORS');
+  add('Age at examination',d.ddhAgeW?d.ddhAgeW+' weeks':''); add('Corrected gestational age',d.ddhGA); add('Sex',d.ddhSex); add('Indication',d.ddhIndication); add('Breech presentation',d.ddhBreech); add('Family history of DDH',d.ddhFamily); add('Associated CMT',d.ddhCMT); add('Packaging / perinatal risk',d.ddhPackaging); add('General inspection',d.ddhInspection); add('General inspection note',d.ddhInspectionNote); add('Right hip special test',d.ddhExamR); add('Right hip other finding',d.ddhExamROtherText); add('Right hip exam note',d.ddhExamRNote); add('Left hip special test',d.ddhExamL); add('Left hip other finding',d.ddhExamLOtherText); add('Left hip exam note',d.ddhExamLNote);
+  lines.push('', 'IMAGE ACQUISITION AND GRAF PLANE ADEQUACY');
+  const posSame=document.getElementById('ddhPosSameSide')?document.getElementById('ddhPosSameSide').checked:true;
+  add('Examined hips',d.ddhSideMode);
+  if(posSame){ add('Position',d.ddhPosition); add('Position other',d.ddhPositionOtherText); } else { add('Right hip position',d.ddhPositionR); add('Right hip position other',d.ddhPositionROtherText); add('Left hip position',d.ddhPositionL); add('Left hip position other',d.ddhPositionLOtherText); }
+  add('Probe',d.ddhProbe); add('Probe other',d.ddhProbeOtherText); add('Views obtained',d.ddhViews); add('Pavlik harness / brace',d.ddhHarness);
+  add('Right ilium lateral wall',d.ddhIliumR); add('Right bony acetabular roof',d.ddhLowerLimbR); add('Right labrum / cartilaginous roof',d.ddhLabrumR); add('Right ischium / posterior wall',d.ddhIschiumR); add('Right femoral head centering',d.ddhCoverageR); add('Right overall Graf plane adequacy',d.ddhPlaneAdequacyR);
+  add('Left ilium lateral wall',d.ddhIliumL); add('Left bony acetabular roof',d.ddhLowerLimbL); add('Left labrum / cartilaginous roof',d.ddhLabrumL); add('Left ischium / posterior wall',d.ddhIschiumL); add('Left femoral head centering',d.ddhCoverageL); add('Left overall Graf plane adequacy',d.ddhPlaneAdequacyL);
+  lines.push('', 'QUANTITATIVE MEASUREMENTS AND STABILITY');
+  add('Right α angle',d.ddhRAlpha?d.ddhRAlpha+'°':''); add('Right β angle',d.ddhRBeta?d.ddhRBeta+'°':''); add('Right Graf type',d.ddhRGraf); add('Right morphology',d.ddhRImpression); add('Right femoral head at rest',d.ddhRRest); add('Right dynamic stability',d.ddhRStress);
+  add('Left α angle',d.ddhLAlpha?d.ddhLAlpha+'°':''); add('Left β angle',d.ddhLBeta?d.ddhLBeta+'°':''); add('Left Graf type',d.ddhLGraf); add('Left morphology',d.ddhLImpression); add('Left femoral head at rest',d.ddhLRest); add('Left dynamic stability',d.ddhLStress); add('Stress maneuver caution',d.ddhStressNote);
+  lines.push('',divider,'IMPRESSION / RECOMMENDATION');
+  if(d.ddhConfidence)lines.push('Diagnostic confidence: '+d.ddhConfidence);
+  lines.push(document.getElementById('ddhPreview').textContent);
+  lines.push('','─'.repeat(50)); lines.push('Examiner : 韓紹禮 MS-222');
+  return lines.join('\n');
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// REPORT
+// ══════════════════════════════════════════════════════════════════════════════
+function buildReport(){
+  const pg=PAGES[currentKey];
+  const name=document.getElementById('pname').value||'(not provided)';
+  const pid=document.getElementById('pid').value||'(not provided)';
+  const dt=document.getElementById('pdate').value||'';
+  const divider='─'.repeat(50);
+
+  let lines=[
+    `${pg.title.toUpperCase()} ULTRASOUND REPORT`,
+    ``,
+    `Patient  : ${name}`,
+    `ID       : ${pid}`,
+    `Date     : ${dt}`,
+    `Side     : ${sideValue}`,
+    `Examiner : 韓紹禮 MS-222`,
+    ``,divider,``
+  ];
+
+  if(currentKey==='mass'){
+    return buildMassReport(lines, divider);
+  }
+
+  if(currentKey==='pmt'){
+    return buildTorticollisReport(lines, divider);
+  }
+
+  if(currentKey==='ddh'){
+    return buildDDHReport(lines, divider);
+  }
+
+  if(pg.special){
+    const ta=document.getElementById('free-ta');
+    lines.push(ta?ta.value:'');
+    lines.push('','─'.repeat(50));
+    lines.push('Examiner : 韓紹禮 MS-222');
+    return lines.join('\n');
+  }
+
+  pg.sections.forEach(sec=>{
+    let rows=[`[${sec.label}] ${sec.title.toUpperCase()}`];
+    let has=false;
+    sec.cats.forEach(cat=>{
+      cat.items.forEach(it=>{
+        const s=pageState[it.id];
+        if(s&&s.checked){
+          has=true;
+          rows.push(`  ${it.name} (${it.abbr}): ${s.note||'—'}`);
+        }
+      });
+    });
+    if(has){lines.push(...rows,'');}
+  });
+
+  const others=document.getElementById('others-ta').value.trim();
+  if(others){lines.push('OTHERS / ADDITIONAL FINDINGS',others,'');}
+
+  let abn=[];
+  pg.sections.forEach(s=>s.cats.forEach(c=>c.items.forEach(it=>{
+    const st=pageState[it.id];
+    if(st&&st.checked&&st.finding==='abnormal')
+      abn.push(`${it.name} (${it.abbr}): ${st.note||'Abnormal'}`);
+  })));
+
+  lines.push(divider,'IMPRESSION:');
+  if(abn.length===0){
+    lines.push('No significant abnormality identified on sonographic examination.');
+  } else {
+    abn.forEach(a=>lines.push('  \u2022 '+a));
+  }
+  lines.push('','─'.repeat(50));
+  lines.push('Examiner : 韓紹禮 MS-222');
+  return lines.join('\n');
+}
+
+function copyReport(){
+  const txt=buildReport();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard')).catch(()=>fallbackCopy(txt));
+  } else { fallbackCopy(txt); }
+}
+
+function fallbackCopy(txt){
+  const ta=document.createElement('textarea');
+  ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Copied to clipboard');}catch(e){toast('Copy failed — please copy manually');}
+  document.body.removeChild(ta);
+}
+
+function saveTxt(){
+  const txt=buildReport();
+  const pg=PAGES[currentKey];
+  const name=(document.getElementById('pname').value||'report').replace(/\s+/g,'_');
+  const dt=(document.getElementById('pdate').value||'date').replace(/-/g,'');
+  const fn=`${pg.title.replace(/\s+/g,'_')}_${name}_${dt}.txt`;
+  const blob=new Blob([txt],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=fn;
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(a.href);
+  toast('Saved as '+fn);
+}
+
+function resetPage(){
+  if(!currentKey)return;
+  const pg=PAGES[currentKey];
+  if(pg.special){
+    const ta=document.getElementById('free-ta');
+    if(ta)ta.value='';
+  } else {
+    initState(currentKey);
+    Object.keys(pageState).forEach(id=>{
+      const cb=document.getElementById('cb-'+id);
+      const sel=document.getElementById('sel-'+id);
+      const nr=document.getElementById('nr-'+id);
+      const ni=document.getElementById('ni-'+id);
+      if(cb)cb.checked=false;
+      if(sel){sel.value='';sel.disabled=true;sel.className='fsel';}
+      if(nr)nr.style.display='none';
+      if(ni)ni.value='';
+    });
+    document.getElementById('others-ta').value='';
+    updateStats();
+  }
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ── init ──
+buildHome();
+const yr=new Date().getFullYear();
+document.getElementById('copy-year').textContent=yr;
+document.getElementById('copy-year2').textContent=yr;
+</script>
+</body>
+</html>
